@@ -1,12 +1,14 @@
-(footprint "R_0805_2012Metric_NoSilk"
+(footprint "R_0805_2012Metric"
 	(version 20241229)
-	(generator "kicad-footprint-generator")
+	(generator "pcbnew")
+	(generator_version "9.0")
 	(layer "F.Cu")
 	(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 	(tags "resistor")
 	(property "Reference" "REF**"
 		(at 0 -1.65 0)
 		(layer "F.SilkS")
+		(uuid "744e8b01-561e-413f-948c-6fb6ed95ad83")
 		(effects
 			(font
 				(size 1 1)
@@ -17,6 +19,7 @@
 	(property "Value" "R_0805_2012Metric"
 		(at 0 1.65 0)
 		(layer "F.Fab")
+		(uuid "9a18aef2-0966-4d6c-9c8d-58bfac71e679")
 		(effects
 			(font
 				(size 1 1)
@@ -24,7 +27,51 @@
 			)
 		)
 	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "09e5304d-32d3-400b-92a2-7d0210e09234")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "36ce693f-b976-4c9c-a928-6a4e50025047")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
 	(attr smd)
+	(fp_line
+		(start -0.227064 -0.735)
+		(end 0.227064 -0.735)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "daed4dbf-b9d5-4306-a2de-297881f39d29")
+	)
+	(fp_line
+		(start -0.227064 0.735)
+		(end 0.227064 0.735)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b21dffdc-35cb-4c4e-afe7-5b2b97cdad67")
+	)
 	(fp_rect
 		(start -1.68 -0.95)
 		(end 1.68 0.95)
@@ -34,6 +81,7 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
+		(uuid "d078a453-3afa-47cb-b6ff-055d1dc8bc51")
 	)
 	(fp_rect
 		(start -1 -0.625)
@@ -44,10 +92,12 @@
 		)
 		(fill no)
 		(layer "F.Fab")
+		(uuid "a4c769e5-4053-40c4-89f2-cdd7b4d194d6")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 0)
 		(layer "F.Fab")
+		(uuid "4bd68ce3-1e89-43ef-8f57-12cdf4e5b90d")
 		(effects
 			(font
 				(size 0.5 0.5)
@@ -60,12 +110,14 @@
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
+		(uuid "3785ada6-ea5b-44e1-9ed5-b0bc1c07724f")
 	)
 	(pad "2" smd roundrect
 		(at 0.9125 0)
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
+		(uuid "b2377fb5-2b1c-40bf-bbed-b82536b97aea")
 	)
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
