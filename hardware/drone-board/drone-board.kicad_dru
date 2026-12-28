@@ -1,0 +1,5 @@
+(version 1)
+# Keep at least 0.5 mm between motor-side ground and signal ground (they join only at NT1).
+(rule "PGND_to_GND_gap"
+  (condition "A.NetName == 'PGND' && B.NetName == 'GND'")
+  (constraint clearance (min 0.5mm)))
