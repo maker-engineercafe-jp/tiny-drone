@@ -1,0 +1,7 @@
+The files drone.kicad_sym and drone.pretty/XIAO_nRF52840_Sense_SMD_BAT.kicad_mod are adapted from
+Seeed Studio OPL_Kicad_Library, "Seeed Studio XIAO Series Library" (XIAO-nRF52840-SMD), commit b0035c51eb0348bb3e165fdb2f2765fa3d1d17bd
+https://github.com/Seeed-Studio/OPL_Kicad_Library
+Licensed under CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+The adapted files are shared under the same license.
+Changes: redrawn symbol; origin moved to body centre; SWD/NFC pads removed; BAT+/BAT- pads changed to plated through holes;
+antenna and underside keepout areas and fab drawings added.

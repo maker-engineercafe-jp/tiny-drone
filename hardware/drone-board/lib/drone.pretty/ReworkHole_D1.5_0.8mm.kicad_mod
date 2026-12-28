@@ -1,0 +1,13 @@
+(footprint "ReworkHole_D1.5_0.8mm"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Unconnected plated rework hole, land 1.5 mm, drill 0.8 mm")
+	(attr through_hole exclude_from_pos_files exclude_from_bom)
+	(property "Reference" "REF**" (at 0 -3 0) (layer "F.SilkS") (hide yes) (uuid "5b1be63f-cfd8-5024-9671-f3caebfdfcd0") (effects (font (size 0.8 0.8) (thickness 0.12))))
+	(property "Value" "ReworkHole_D1.5_0.8mm" (at 0 3 0) (layer "F.Fab") (hide yes) (uuid "2abc3d02-079c-5a51-91a2-1a6c59a5b2df") (effects (font (size 0.8 0.8) (thickness 0.12))))
+	(pad "1" thru_hole circle (at 0 0) (size 1.5 1.5) (drill 0.8) (layers "*.Cu" "*.Mask") (remove_unused_layers no) (uuid "4130bd56-8e30-5c53-82e5-c2185215ae55"))
+	(fp_circle (center 0 0) (end 0.74 0) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "0be3fd9d-338b-5a2b-92df-62a30dab8cf4"))
+	(embedded_fonts no)
+)

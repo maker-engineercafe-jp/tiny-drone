@@ -1,0 +1,12 @@
+Reference,Value,Footprint,Qty,MPN,LCSC,Manufacturer,Side,Assembly
+CBULK1,220uF 6.3V,CP_Elec_6.3x5.9,1,6SVPE220M (Panasonic),,,bottom,hand
+"Cd1,Cd2,Cd3,Cd4",22uF 10V,C_0805_2012Metric,4,GRM21BR61A226ME44L,,,top,top side SMT
+CX1,22uF 10V,C_0805_2012Metric,1,GRM21BR61A226ME44L,,,bottom,hand
+"Cm1,Cm2,Cm3,Cm4,CS1",0.1uF,C_0603_1608Metric,5,CC0603KRX7R9BB104,,,top,top side SMT
+"D1,D2,D3,D4",SS34,D_SMA,4,SS34 (MDD),C8678,,bottom,hand
+"Q1,Q2,Q3,Q4",AO3400A,SOT-23,4,AO3400A,,,top,top side SMT
+"Rg1,Rg2,Rg3,Rg4",100R,R_0603_1608Metric,4,0603WAF1000T5E,,,top,top side SMT
+RISO1,2.2R,R_0805_2012Metric,1,0805W8F220KT5E,,,bottom,hand
+"Rpd1,Rpd2,Rpd3,Rpd4",10k,R_0603_1608Metric,4,0603WAF1002T5E,,,top,top side SMT
+U1,XIAO_nRF52840_Sense,XIAO_nRF52840_Sense_SMD_BAT,1,XIAO nRF52840 Sense,,,top,"hand (module, incl. BAT+/BAT- holes)"
+JBAT2,BAT PH2.0 (DNP),JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,1,B2B-PH-K-S (JST),,,top,DNP: 任意実装。JBAT1とJBAT2はどちらか一方を使う
