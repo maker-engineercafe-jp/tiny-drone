@@ -35,9 +35,9 @@ AIを活用したフィジカル(実物の)開発の事例として、100g以下
 | R-17 | 着陸検知の詳細 | 4章の判定条件と、検知できない場合の時間切れ停止 | 推測(仮) | しきい値と時間は実機ログで決定 |
 | R-18 | コントローラ接続切れと操縦画面の停止 | BLE切断と同じ着陸動作をする | 推測(仮) | 確認: それぞれの停止を再現する試験 |
 | R-19 | 初期試験 | 低い高度で、ネットやマットを使う | 確定 | 確認: 試験の記録 |
-| R-20 | 飛行制御マイコン | Seeed Studio XIAO ESP32C3を前提とし、性能不足なら変更する | 確定 | 確認: 性能測定 |
+| R-20 | 飛行制御マイコン | Seeed Studio XIAO nRF52840 Senseを使い、性能不足なら変更する | 確定 | 確認: 性能測定。詳細は4章 |
 | R-21 | マイコン変更の基準 | 制御とフィルタの計算が制御周期の50%を超える、またはBLE通信中に周期が乱れるとき | 推測(仮) | 確認: 機体製作前にマイコンとIMUだけで測定 |
-| R-22 | 操縦の経路 | PS4互換コントローラ → PC(ブラウザの操縦画面) → BLE → 機体。次の開発ステップで、同じXIAO ESP32C3を使ったリモコンの開発を検討する | 確定 | 確認: 実機で操縦 |
+| R-22 | 操縦の経路 | PS4互換コントローラ → PC(ブラウザの操縦画面) → BLE → 機体。次の開発ステップで、XIAO ESP32C3を使ったリモコンの開発を検討する | 確定 | 確認: 実機で操縦 |
 | R-23 | 機体の大きさ | 制限なし。重量を優先する | 確定 | 重量はR-07、R-08で管理 |
 | R-24 | 製作環境 | 3Dプリントとはんだ付けの環境がある | 確定 | 部品と工法の前提 |
 | R-25 | モーター方式 | ブラシ付き8520(1セル) | 確定 | 確認: 部品表。性能はR-27で確認 |
@@ -45,9 +45,9 @@ AIを活用したフィジカル(実物の)開発の事例として、100g以下
 | R-27 | 推力の合格基準(モーター1個) | (a) 端子電圧3.7Vで最大推力32g以上。(b) 推力16gのとき電力4.9W以下(3.7V換算で約1.3A)。根拠: 550mAh×3.8Vの8割(約1.67Wh)を5分で使うと合計約20W。マイコン等の約0.5Wを引き、4個で割ると約4.9W | 推測(仮) | 確認: [推力測定](motor-test.md) |
 | R-28 | 推力が不合格のとき | (a)が不合格ならプロペラを変えて再測定し、だめなら小型ブラシレスに変更 | 推測(仮) | (a)だけ合格の場合は、重量か飛行時間の目標を見直す検討 |
 | R-29 | プロペラガード | 機体とは別部品として3Dプリントする。壊れる前提の強度で、簡単に交換できる構造。詳細はボディー検討時に決める | 確定 | 確認: 交換の試行 |
-| R-30 | バッテリー | 1セルの[BETAFPV LAVA 550mAh](https://www.rc-airstage.com/product_info.php/products_id/21309)を前提に設計する。注文は推力測定の後 | 確定 | 確認: 部品表。詳細は[駆動回路と電源](#駆動回路と電源) |
+| R-30 | バッテリー | 1セル550mAhの2つの候補([BETAFPV LAVA](https://www.rc-airstage.com/product_info.php/products_id/21309)、HAWK'S WORK)を残し、推力の実測後に選ぶ | 確定 | 確認: [推力測定](motor-test.md)の電流。詳細は[駆動回路と電源](#駆動回路と電源) |
 | R-31 | モータードライバー | モーター1個につきMOSFET AO3400Aを1個、計4個。推力測定で1個5Aを超えたら、より大きいMOSFETに変更する | 推測(仮) | 確認: [推力測定](motor-test.md)の電流 |
-| R-32 | IMU | LSM6DSV系(LSM6DSV / LSM6DSV16X)を候補とする。入手先は未決 | 推測(仮) | 10章で確認 |
+| R-32 | IMU | マイコン内蔵のLSM6DS3TR-C(6軸)を使う | 確定 | 確認: 性能測定と実機ログ。詳細は4章 |
 | L-01 | 航空法上の区分 | 100g未満は「模型航空機」。100g以上は「無人航空機」 | 確認済み(出典あり) | [1][2][3] |
 | L-02 | 模型航空機の飛行規制 | 空域などによる禁止・事前の届出がある | 確認済み(出典あり) | [3] |
 | L-03 | 小型無人機等飛行禁止法 | 重量にかかわらず対象 | 確認済み(出典あり) | [3][4] |
@@ -69,7 +69,7 @@ AIを活用したフィジカル(実物の)開発の事例として、100g以下
 | 部品 | 重量の見積もり |
 |------|----------------|
 | モーター4個(販売ページの記載で1個5g) | 20g |
-| バッテリー(BETAFPV LAVA 550mAh) | 14g |
+| バッテリー(重い候補AのBETAFPV LAVA 550mAhを仮値) | 14g |
 | フレームとプロペラガード | 15g |
 | マイコン、IMU、駆動回路、配線 | 10g |
 | プロペラ | 2g |
@@ -83,8 +83,10 @@ AIを活用したフィジカル(実物の)開発の事例として、100g以下
 | 部品 | 商品 | 主な仕様(販売ページの記載) | 価格(2026-12-28時点) | 購入リンク | 状態 |
 |------|------|----------------------------|----------------------|------------|------|
 | モーターとプロペラ | Hobbypower 8520モーターセット | 8.5×20mm、軸1mm、3〜5V、3Vで31,500rpm・5Vで53,000rpm、1個5g、75mmプロペラ | 3,617円(税込) | https://amzn.asia/d/0jjZz2J0 (商品番号B076M7G24G) | 選定済み、推力は未測定 |
-| バッテリー | BETAFPV LAVA 1S 550mAh | 75C、3.8V(満充電4.35V)、BT2.0端子、68×15.5×6.7mm、14g[20] | 4本5,335円(税込) | https://www.rc-airstage.com/product_info.php/products_id/21309 | 選定済み、注文は推力測定後、在庫未確認 |
-| 充電器 | BETAFPV 6ポート1S充電器 | BT2.0とPH2.0、4.35V、USB Type-C入力[21] | 3,190円(税込) | https://www.rc-airstage.com/product_info.php/products_id/18119 | 候補 |
+| マイコン(IMU内蔵) | Seeed Studio XIAO nRF52840 Sense | Cortex-M4(FPU付き)64MHz、BLE、21×17.8mm、IMU LSM6DS3TR-C[9] | 3,069円(税込) | https://www.switch-science.com/products/8146 | 選定済み |
+| バッテリー(候補A) | BETAFPV LAVA 1S 550mAh | 75C、3.8V(満充電4.35V)、BT2.0端子、68×15.5×6.7mm、14g[21] | 4本5,335円(税込) | https://www.rc-airstage.com/product_info.php/products_id/21309 | 候補、推力測定後に選ぶ。在庫未確認 |
+| バッテリー(候補B) | HAWK'S WORK 550mAh | 3.7V、放電20C(約11A。電池の表示は25C)、MX2.0端子、47×21×8mm、12.4g。満充電4.2Vは推定 | 2本1,480円 | 未記録 | 候補、推力測定後に選ぶ |
+| 充電器 | BETAFPV 6ポート1S充電器 | BT2.0とPH2.0、4.35V、USB Type-C入力[22] | 3,190円(税込) | https://www.rc-airstage.com/product_info.php/products_id/18119 | 候補 |
 
 モーターセットの入数は販売ページの記載が矛盾しているため、到着時に確認します。
 
@@ -92,17 +94,19 @@ AIを活用したフィジカル(実物の)開発の事例として、100g以下
 
 - 低回転型と見られる8520は不採用です。購入者レビューの1例では、3.7V・55mmプロペラで推力が1個8.6gでした。信頼度は低いものの、必要値(32g)の約4分の1です。
 - 6×12mmの品は定格0.42Wで、力が不足します。
-- 8520と65mmプロペラの製作例は、59〜65gで飛行時間が約3〜5分です[17]。5分の目標は余裕が小さい見込みです(推測(仮))。
+- 8520と65mmプロペラの製作例は、59〜65gで飛行時間が約3〜5分です[18]。5分の目標は余裕が小さい見込みです(推測(仮))。
 
 ## 4. 制御と通信
 
 ### 通信経路
 
-PS4互換コントローラ → PC(ブラウザの操縦画面) → BLE → 機体(XIAO ESP32C3)の順に接続します(確定)。
+PS4互換コントローラ → PC(ブラウザの操縦画面) → BLE → 機体(XIAO nRF52840 Sense)の順に接続します(確定)。
 
-- XIAO ESP32C3は、RISC-V単コア(最大160MHz)とBLE 5.0を備え、PWMに使えるGPIOが11本あります。大きさは21×17.8mmです[8]。
-- DualShockはBLEではなくBluetooth Classicで接続します。ESP32系でBluepad32が対応するDualShockは初代のみです[13]。互換品も同じ方式というのは推測(仮)です。このため、コントローラは機体へ直接つながず、PCを経由します。
-- ブラウザはゲームパッド入力[14]とWeb Bluetooth[15]を使います。ChromeとEdgeは両方に対応し、SafariはWeb Bluetoothに対応していません[14][15]。
+- XIAO nRF52840 Senseは、Cortex-M4(FPU付き、64MHz)とBLEを備え、D0〜D10の11本をPWMに使えます。大きさは21×17.8mmで、6軸IMU(LSM6DS3TR-C)と電池電圧の測定回路を基板上に持ちます[9]。
+- XIAO ESP32C3にはIMUがありません[12]。IMUとFPUを内蔵するため、XIAO nRF52840 Senseを使います(確定)。
+- 開発環境は、公式資料ではBLEに「Seeed nRF52 Boards」、IMUの高度な機能に「Seeed nRF52 mbed-enabled Boards」のライブラリを使うとされています[9]。両方を使うため、どちらにするかは性能確認のときに決めます(推測(仮))。
+- DualShockはBLEではなくBluetooth Classicで接続します[14]。互換品も同じ方式というのは推測(仮)です。nRF52840もBLEのみで、Bluetooth Classicに対応しません(推測(仮))。このため、コントローラは機体へ直接つながず、PCを経由します。
+- ブラウザはゲームパッド入力[15]とWeb Bluetooth[16]を使います。ChromeとEdgeは両方に対応し、SafariはWeb Bluetoothに対応していません[15][16]。
 - コントローラの候補は[PS4互換品](https://www.amazon.co.jp/dp/B0GY43QTHH)です。商品ページは未確認で、仕様と技適も未確認です。
 
 ### フェイルセーフ
@@ -124,9 +128,15 @@ IMUのZ方向加速度の変化で検知します(確定)。詳細は次の案�
 |------|------|
 | 段階1 | IMUのみで自律ホバリングを開発し、完璧でなくても位置保持まで開発努力します |
 | 段階2 | R-14の基準を満たせない場合に、軽量センサー(距離センサー、オプティカルフロー)の追加を検討します |
-| 次のステップ | 同じXIAO ESP32C3を使ったリモコンの開発を検討します |
+| 次のステップ | XIAO ESP32C3[8]を使ったリモコンの開発を検討します |
 
-距離センサーとオプティカルフローをまとめた市販品には、1.6gの例があります[16]。
+距離センサーとオプティカルフローをまとめた市販品には、1.6gの例があります[17]。
+
+### IMU
+
+- マイコン内蔵のLSM6DS3TR-Cを使います(確定)。
+- 測定範囲は、加速度が±2〜±16g、角速度が±125〜±2000dpsです[11]。
+- IMUの位置は基板に固定されるため、基板を機体の中心近くに置き、振動対策は基板ごと行います(推測(仮))。
 
 ### IMUだけの限界
 
@@ -137,10 +147,10 @@ IMUのZ方向加速度の変化で検知します(確定)。詳細は次の案�
 
 ### マイコンの計算性能
 
-- ESP32C3の浮動小数点演算はソフトウェア処理で、非常に遅いとされています[9]。
+- XIAO nRF52840 SenseにはFPUがありますが[9]、64MHzなので実測が必要です。
 - 状態数6〜9のカルマンフィルタを毎秒200回実行する程度なら、収まる見込みです(推測(仮)。概算のため実測が必要です)。
 - 制御とフィルタの計算が制御周期の50%を超える場合や、BLE通信中に周期が乱れる場合は、マイコンを変更します(推測(仮))。
-- 代替候補は、同程度の大きさのXIAO ESP32S3です。2コア(最大240MHz)で大きさは21×17.8mm[11]、単精度の浮動小数点演算装置(FPU)があります[12]。
+- 代替候補はXIAO nRF54L15 Senseです。Cortex-M33(128MHz)とFPUを備え、IMUは同じです[13]。
 - この確認は、機体を製作する前に、マイコンとIMUだけで行います。
 
 ### 駆動回路と電源
@@ -155,29 +165,35 @@ IMUのZ方向加速度の変化で検知します(確定)。詳細は次の案�
 
 部品と参考例:
 
-- AO3400Aは30V、25℃で5.7A、RDS(on)は最大32mΩ(VGS 4.5V)、48mΩ(VGS 2.5V)です[18]。
-- XIAOにAO3400A、1N5819、470µF、720モーターを組み合わせた製作例があります。自由飛行は未実施と記載されています[19]。
+- AO3400Aは30V、25℃で5.7A、RDS(on)は最大32mΩ(VGS 4.5V)、48mΩ(VGS 2.5V)です[19]。
+- XIAOにAO3400A、1N5819、470µF、720モーターを組み合わせた製作例があります。自由飛行は未実施と記載されています[20]。
 
 注意点:
 
 - 電圧低下でマイコンが再起動するおそれがあります。マイコンを変えても残る課題なので、コンデンサと配線の分離で対策し、実機で確認します。
-- バッテリーは満充電4.35Vです[20]。XIAOの充電機能では充電せず、4.35V対応の専用充電器を使います。
+- 候補Aのバッテリーは満充電4.35Vです[21]。XIAOの充電機能では充電せず、4.35V対応の専用充電器を使います。
 - XIAOの電池端子に4.35Vを入れてよいかは未確認です。接続前に確認します。
+- 電池電圧は、P0.14をLOWにしてP0.31で読みます。P0.14がHIGHだとP0.31が上限の3.6Vに達し、破損のおそれがあります[9]。
+
+バッテリーの選び方:
+
+- 候補Aと候補Bを残し、推力の実測後に選びます(確定)。重量の見積もりには、重い候補Aの14gを仮値として使います。
+- 候補Bを採用する条件は、端子電圧3.7Vで推力32gを1個2.7A以下で出せることです(推測(仮))。
+- 候補Bを使う場合は、電流の合計が11Aを超えないようにソフトで出力を制限します(推測(仮))。
+- 候補BのMX2.0端子は大電流に向かないため、交換も検討します(推測(仮))。
 
 ### ピンの割り当て
 
 次の案です(推測(仮))。
 
-| 用途 | ピン数 |
-|------|--------|
+| 用途 | 外部ピン数 |
+|------|------------|
 | モーター4個 | 4本 |
-| IMU(I2C) | 2本 |
-| 電圧監視 | 1本 |
-| 合計 | 7本 |
+| IMU | 0本(基板内蔵) |
+| 電圧監視 | 0本(基板内蔵) |
+| 合計 | 4本 |
 
-- XIAO ESP32C3のGPIOは11本[8]で、残りは4本です。対地センサーをSPIで足すと4本必要で、11本すべてを使う可能性があります。
-- GPIO2、GPIO8、GPIO9は起動モードに関わるため[8]、モーターには使いません。
-- GPIO5のアナログ入力(ADC2)は値が不安定になることがあるため[8]、電圧監視には使いません。
+- XIAO nRF52840 SenseのD0〜D10の11本[9]のうち、残りは7本です。対地センサーをSPI(4本)で足しても足ります。
 
 ## 5. 法令上の扱い
 
@@ -203,7 +219,7 @@ IMUのZ方向加速度の変化で検知します(確定)。詳細は次の案�
 ### 電波法
 
 - 免許や資格が不要な小電力無線局でも、技術基準適合証明等を受けた適合表示無線設備(技適マークなどで確認)でなければなりません[3][5]。マイコンボードとコントローラは、この条件を満たすものを使います。
-- XIAO ESP32C3は、販売元が工事設計認証を取得済みと記載しています[10]。購入した現物の表示も確認します。コントローラの技適は未確認です。
+- XIAO nRF52840 Senseは、販売ページに工事設計認証の資料へのリンクがあります[10]。購入した現物の表示も確認します。コントローラの技適は未確認です。
 - 映像伝送を加える場合の注意として、5GHz帯のアマチュア無線を使うときは、アマチュア無線技士の資格とアマチュア無線局の免許が必要です。業務には利用できません[3][6]。
 - 5.8GHz帯はDSRCシステム(ETCなど)に割り当てられており、その付近での使用を避けるなどの配慮が必要とされています[3][5]。
 - 初版では映像伝送を対象外とします。
@@ -229,7 +245,7 @@ IMUのZ方向加速度の変化で検知します(確定)。詳細は次の案�
 | 区分 | 内容 |
 |------|------|
 | 自作 | 制御ソフトの中核(確定)、ブラウザの操縦画面、フレームとプロペラガード(3Dプリント)、配線と組み立て、設定調整 |
-| 購入 | マイコンボード、IMU、コントローラ、モーター、プロペラ、モーター駆動回路、バッテリー |
+| 購入 | マイコンボード(IMU内蔵)、コントローラ、モーター、プロペラ、モーター駆動回路、バッテリー |
 | 既存ライブラリを利用 | BLEとセンサー通信(確定) |
 
 受信機は、マイコン内蔵のBLEで代替するため使いません。
@@ -265,17 +281,16 @@ IMUのZ方向加速度の変化で検知します(確定)。詳細は次の案�
 1. 主な用途は、屋内の展示・実演と教材でよいですか。
 2. 完成の時期に希望はありますか。
 3. 部品の予算はいくらにしますか(詳細検討時に決めます)。
-4. IMUの入手先と型番はどうしますか(候補はR-32)。
-5. コントローラの技適と仕様は確認できますか。
-6. ボディーの形はどうしますか(プロペラガードの取り付け方を含みます)。
-7. 映像伝送を加える場合、この取り組みは業務に当たりますか(アマチュア無線を使えるかに影響します)。
+4. コントローラの技適と仕様は確認できますか。
+5. ボディーの形はどうしますか(プロペラガードの取り付け方を含みます)。
+6. 映像伝送を加える場合、この取り組みは業務に当たりますか(アマチュア無線を使えるかに影響します)。
 
 ### 要検討項目
 
 - 対地センサー(下向きの距離センサーと、床の模様から水平の動きを測るオプティカルフロー)の追加を検討します。
 - 検討する時期は、段階1の実飛行でR-14の基準を満たせないときです。
 - 期待する効果は、高さと水平位置の保持と、着陸時に床までの距離がわかること(着陸検知の補助)です。
-- 検討する点は、型番、重量(市販品に1.6gの例があります[16])、XIAO ESP32C3の空きピンと計算の余裕、床の模様や明るさの影響、費用です。
+- 検討する点は、型番、重量(市販品に1.6gの例があります[17])、XIAO nRF52840 Senseの空きピンと計算の余裕、床の模様や明るさの影響、費用です。
 - 取り付け場所、配線、約2gの重量枠は最初から確保します(R-14)。
 
 ## 11. 出典
@@ -292,16 +307,17 @@ IMUのZ方向加速度の変化で検知します(確定)。詳細は次の案�
 | [6] | 総務省 | ドローン等に用いられる無線設備について(別紙) | https://www.soumu.go.jp/main_content/000528447.pdf |
 | [7] | 警察庁 | 小型無人機等飛行禁止法に関する警察からのお知らせ | https://www.npa.go.jp/bureau/security/kogatamujinki/kouhou.html |
 | [8] | Seeed Studio | Getting Started with Seeed Studio XIAO ESP32C3 | https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/ |
-| [9] | Espressif | ESP-IDF 速度の最適化(ESP32-C3) | https://docs.espressif.com/projects/esp-idf/en/stable/esp32c3/api-guides/performance/speed.html |
-| [10] | スイッチサイエンス | XIAO ESP32C3 商品ページ | https://www.switch-science.com/products/8348 |
-| [11] | Seeed Studio | Getting Started with Seeed Studio XIAO ESP32S3 | https://wiki.seeedstudio.com/xiao_esp32s3_getting_started |
-| [12] | Espressif | ESP-IDF 速度の最適化(ESP32-S3) | https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/performance/speed.html |
-| [13] | Bluepad32 | FAQ | https://bluepad32.readthedocs.io/en/latest/FAQ/ |
-| [14] | Can I use | Gamepad API | https://caniuse.com/gamepad |
-| [15] | Can I use | Web Bluetooth | https://caniuse.com/web-bluetooth |
-| [16] | Bitcraze | Flow deck v2 | https://www.bitcraze.io/products/flow-deck-v2/ |
-| [17] | RCFeed | 8520/8523ブラシモーターの100mm機の製作例 | https://www.rcfeed.com/build/1-2s-8520-8523-brushed-100mm-hu-2017-2025-339 |
-| [18] | Alpha & Omega Semiconductor | AO3400A | https://www.aosmd.com/products/mosfets/low-voltage-mosfets-12v-30v/ao3400a |
-| [19] | CircuitDigest | ESP32クアッドコプターの製作例 | https://circuitdigest.com/microcontroller-projects/esp32-quadcopter-drone |
-| [20] | RC Airstage | BETAFPV LAVA 1S 550mAh 商品ページ | https://www.rc-airstage.com/product_info.php/products_id/21309 |
-| [21] | RC Airstage | BETAFPV 6ポート1S充電器 商品ページ | https://www.rc-airstage.com/product_info.php/products_id/18119 |
+| [9] | Seeed Studio | Getting Started with Seeed Studio XIAO nRF52840 Series | https://wiki.seeedstudio.com/XIAO_BLE/ |
+| [10] | スイッチサイエンス | XIAO nRF52840 Sense 商品ページ | https://www.switch-science.com/products/8146 |
+| [11] | STMicroelectronics | LSM6DS3TR-C | https://st.com/en/mems-and-sensors/lsm6ds3tr-c.html |
+| [12] | Seeed Studio | Seeed Studio XIAO Series Introduction | https://wiki.seeedstudio.com/SeeedStudio_XIAO_Series_Introduction |
+| [13] | Seeed Studio | Getting Started with XIAO nRF54L15 Sense | https://wiki.seeedstudio.com/xiao_nrf54l15_sense_getting_started/ |
+| [14] | Bluepad32 | FAQ | https://bluepad32.readthedocs.io/en/latest/FAQ/ |
+| [15] | Can I use | Gamepad API | https://caniuse.com/gamepad |
+| [16] | Can I use | Web Bluetooth | https://caniuse.com/web-bluetooth |
+| [17] | Bitcraze | Flow deck v2 | https://www.bitcraze.io/products/flow-deck-v2/ |
+| [18] | RCFeed | 8520/8523ブラシモーターの100mm機の製作例 | https://www.rcfeed.com/build/1-2s-8520-8523-brushed-100mm-hu-2017-2025-339 |
+| [19] | Alpha & Omega Semiconductor | AO3400A | https://www.aosmd.com/products/mosfets/low-voltage-mosfets-12v-30v/ao3400a |
+| [20] | CircuitDigest | ESP32クアッドコプターの製作例 | https://circuitdigest.com/microcontroller-projects/esp32-quadcopter-drone |
+| [21] | RC Airstage | BETAFPV LAVA 1S 550mAh 商品ページ | https://www.rc-airstage.com/product_info.php/products_id/21309 |
+| [22] | RC Airstage | BETAFPV 6ポート1S充電器 商品ページ | https://www.rc-airstage.com/product_info.php/products_id/18119 |
