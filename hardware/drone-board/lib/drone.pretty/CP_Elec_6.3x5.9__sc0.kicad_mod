@@ -1,12 +1,14 @@
-(footprint "CP_Elec_6.3x5.9_NoSilk"
+(footprint "CP_Elec_6.3x5.9__sc0"
 	(version 20241229)
-	(generator "kicad-footprint-generator")
+	(generator "pcbnew")
+	(generator_version "9.0")
 	(layer "F.Cu")
 	(descr "SMD capacitor, aluminum electrolytic, Panasonic C6, 6.3x5.9mm")
 	(tags "capacitor electrolytic")
 	(property "Reference" "REF**"
 		(at 0 -4.35 0)
 		(layer "F.SilkS")
+		(uuid "bdcb7df7-7df2-4be0-b906-7c723b2e5ebf")
 		(effects
 			(font
 				(size 1 1)
@@ -17,6 +19,7 @@
 	(property "Value" "CP_Elec_6.3x5.9"
 		(at 0 4.35 0)
 		(layer "F.Fab")
+		(uuid "ac55d3e8-2981-48e3-be4d-85721a7564ff")
 		(effects
 			(font
 				(size 1 1)
@@ -24,7 +27,111 @@
 			)
 		)
 	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "67119884-9007-4e27-8c00-f92ac3250c33")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "53517ec6-dd7d-4384-a855-abe22e72abcf")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
 	(attr smd)
+	(fp_line
+		(start -4.4375 -1.8475)
+		(end -3.65 -1.8475)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "fa8f380b-7a8a-41bb-89b7-9c7aab85a4f3")
+	)
+	(fp_line
+		(start -4.04375 -2.24125)
+		(end -4.04375 -1.45375)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "7d88e422-f6a9-45fb-86d4-6e4bf45ed7d9")
+	)
+	(fp_line
+		(start -3.41 -2.345563)
+		(end -3.41 -1.06)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6f28fb17-5bd5-4f07-a27e-10e1ec760785")
+	)
+	(fp_line
+		(start -3.41 -2.345563)
+		(end -2.345563 -3.41)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "0fc1ec77-e88c-4583-b097-b3bcc89d5eff")
+	)
+	(fp_line
+		(start -3.41 2.345563)
+		(end -3.41 1.06)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "e6bcacf1-e699-49ad-8f02-e9caa319cd29")
+	)
+	(fp_line
+		(start -3.41 2.345563)
+		(end -2.345563 3.41)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "235c0263-bca6-430f-94fc-f737ba54884e")
+	)
+	(fp_line
+		(start 3.41 -3.41)
+		(end 3.41 -1.06)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "4bd2a939-ecbf-4454-b61d-a5f904f2912d")
+	)
+	(fp_line
+		(start 3.41 3.41)
+		(end 3.41 1.06)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "3d64ef63-02e5-4250-9c79-ca28bca52109")
+	)
 	(fp_line
 		(start -4.8 -1.05)
 		(end -4.8 1.05)
@@ -33,6 +140,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
+		(uuid "aab005d5-5848-4c0d-b549-305b7805989a")
 	)
 	(fp_line
 		(start -4.8 1.05)
@@ -42,6 +150,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
+		(uuid "ef3a1bdc-5523-4412-8ba1-94ac1c10f28c")
 	)
 	(fp_line
 		(start -3.55 -2.4)
@@ -51,6 +160,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
+		(uuid "bdb8fd54-31ef-494e-8c39-7a01db6867ed")
 	)
 	(fp_line
 		(start -3.55 -2.4)
@@ -60,6 +170,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
+		(uuid "51be3cf1-1d1b-4d79-8fe5-73385d5c3275")
 	)
 	(fp_line
 		(start -3.55 -1.05)
@@ -69,6 +180,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
+		(uuid "37319861-58f6-4e4a-8491-8441ce9a6d64")
 	)
 	(fp_line
 		(start -3.55 1.05)
@@ -78,6 +190,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
+		(uuid "52381550-9c58-40be-bb9d-212d290370e1")
 	)
 	(fp_line
 		(start -3.55 2.4)
@@ -87,6 +200,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
+		(uuid "4c1b2431-685e-4a52-ae59-538e3757afed")
 	)
 	(fp_line
 		(start -2.4 -3.55)
@@ -96,6 +210,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
+		(uuid "a27aa9d9-6790-4b27-ab5a-89372453a2a6")
 	)
 	(fp_line
 		(start -2.4 3.55)
@@ -105,6 +220,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
+		(uuid "718faf3e-3796-41bb-9ee6-282f08e821a2")
 	)
 	(fp_line
 		(start 3.55 -3.55)
@@ -114,6 +230,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
+		(uuid "b747d8f1-3807-4a04-abdd-9deb0fa34e53")
 	)
 	(fp_line
 		(start 3.55 -1.05)
@@ -123,6 +240,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
+		(uuid "13743c4f-ea23-40c4-9090-a6d1392cb79a")
 	)
 	(fp_line
 		(start 3.55 1.05)
@@ -132,6 +250,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
+		(uuid "6723f6e5-3441-46db-9199-2ce2f74ba530")
 	)
 	(fp_line
 		(start 4.8 -1.05)
@@ -141,6 +260,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
+		(uuid "f8a4c9d3-0875-40fb-bd4d-45f563c0ae6e")
 	)
 	(fp_line
 		(start 4.8 1.05)
@@ -150,6 +270,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
+		(uuid "73bd82ba-b96a-40b2-a0a3-8e8e9aaacbae")
 	)
 	(fp_line
 		(start -3.3 -2.3)
@@ -159,6 +280,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
+		(uuid "c29d9d4c-6a20-47d1-a699-b19db3c4fb20")
 	)
 	(fp_line
 		(start -3.3 -2.3)
@@ -168,6 +290,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
+		(uuid "d7fa0a61-f078-4405-adb4-5c0769c9f691")
 	)
 	(fp_line
 		(start -3.3 2.3)
@@ -177,6 +300,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
+		(uuid "a0fac1ad-db1a-49d3-9bf8-24ada92dddac")
 	)
 	(fp_line
 		(start -2.704838 -1.33)
@@ -186,6 +310,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
+		(uuid "94051233-3967-4e9c-a2d2-fcc784014b25")
 	)
 	(fp_line
 		(start -2.389838 -1.645)
@@ -195,6 +320,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
+		(uuid "7ae7aa71-c7f0-4e24-ad96-de277d589410")
 	)
 	(fp_line
 		(start -2.3 -3.3)
@@ -204,6 +330,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
+		(uuid "b135a6f1-03e0-4ccd-b192-070329d0d4b1")
 	)
 	(fp_line
 		(start -2.3 3.3)
@@ -213,6 +340,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
+		(uuid "4ced0ff2-1eea-4256-af70-fbe6b7d7ee3c")
 	)
 	(fp_line
 		(start 3.3 -3.3)
@@ -222,6 +350,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
+		(uuid "698eb6f5-0877-4d15-aaac-5a9d8f2e108f")
 	)
 	(fp_circle
 		(center 0 0)
@@ -232,10 +361,12 @@
 		)
 		(fill no)
 		(layer "F.Fab")
+		(uuid "8665ded7-cb6a-4891-904d-ae0655842406")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 0)
 		(layer "F.Fab")
+		(uuid "55d93934-4b6a-4b02-ad3a-161534bcdc9b")
 		(effects
 			(font
 				(size 1 1)
@@ -248,12 +379,14 @@
 		(size 3.5 1.6)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.15625)
+		(uuid "5c796f51-93f8-457e-b27a-d7ab5779532c")
 	)
 	(pad "2" smd roundrect
 		(at 2.8 0)
 		(size 3.5 1.6)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.15625)
+		(uuid "25848304-8841-4225-89cf-8a8598f47eca")
 	)
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/CP_Elec_6.3x5.9.step"

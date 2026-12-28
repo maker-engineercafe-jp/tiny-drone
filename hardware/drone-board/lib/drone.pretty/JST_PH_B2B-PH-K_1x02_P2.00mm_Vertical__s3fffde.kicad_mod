@@ -1,12 +1,14 @@
-(footprint "JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical_NoSilk"
+(footprint "JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical__s3fffde"
 	(version 20241229)
-	(generator "kicad-footprint-generator")
+	(generator "pcbnew")
+	(generator_version "9.0")
 	(layer "F.Cu")
 	(descr "JST PH series connector, B2B-PH-K (http://www.jst-mfg.com/product/pdf/eng/ePH.pdf), generated with kicad-footprint-generator")
 	(tags "connector JST PH vertical")
 	(property "Reference" "REF**"
 		(at 1 -2.9 0)
 		(layer "F.SilkS")
+		(uuid "3b00b57a-fb86-42a2-bb54-1d832786470e")
 		(effects
 			(font
 				(size 1 1)
@@ -17,6 +19,7 @@
 	(property "Value" "JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"
 		(at 1 4 0)
 		(layer "F.Fab")
+		(uuid "dc7afabb-83e2-4f9a-bdb7-b42645737552")
 		(effects
 			(font
 				(size 1 1)
@@ -24,7 +27,51 @@
 			)
 		)
 	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b2478105-b0a4-459b-8b05-58c073243f6f")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5dcaeba7-90ca-4698-922d-6bc706ae4268")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
 	(attr through_hole)
+	(fp_line
+		(start -2.36 -2.11)
+		(end -2.36 -0.86)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "d743ee40-2b50-4f76-8c24-b07bd961ec94")
+	)
+	(fp_line
+		(start -1.11 -2.11)
+		(end -2.36 -2.11)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "4d851a63-6d90-4490-a9f5-541bea95c21e")
+	)
 	(fp_rect
 		(start -2.45 -2.2)
 		(end 4.45 3.3)
@@ -34,6 +81,7 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
+		(uuid "b888fd90-9ddb-4143-882e-7e3877cb377b")
 	)
 	(fp_line
 		(start -2.36 -2.11)
@@ -43,6 +91,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
+		(uuid "ccb97bb9-15cd-4d34-934d-e528b4662b4d")
 	)
 	(fp_line
 		(start -1.11 -2.11)
@@ -52,6 +101,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
+		(uuid "0be55c87-c75f-4e93-83de-ea540da152be")
 	)
 	(fp_rect
 		(start -1.95 -1.7)
@@ -62,10 +112,12 @@
 		)
 		(fill no)
 		(layer "F.Fab")
+		(uuid "1e959027-0865-40cf-ad6e-5df75f64efa6")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 1 1.5 0)
 		(layer "F.Fab")
+		(uuid "9f86e430-0c49-4543-934d-ba0ac9649cda")
 		(effects
 			(font
 				(size 1 1)
@@ -81,6 +133,7 @@
 		(remove_unused_layers no)
 		(roundrect_rratio 0.208333)
 		(thermal_bridge_width 1.2)
+		(uuid "6f92e2ac-4373-4f67-abf7-5c635ebd6338")
 	)
 	(pad "2" thru_hole oval
 		(at 2 0)
@@ -89,6 +142,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_width 1.2)
+		(uuid "8faabe3a-aa22-4ac4-a519-663ed0f35b36")
 	)
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Connector_JST.3dshapes/JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical.step"

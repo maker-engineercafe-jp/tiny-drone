@@ -1,0 +1,160 @@
+(footprint "SolderPads_Motor_1x02__r180"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Motor wire solder holes, pitch 4.4 mm (0603 capacitor fits between, 0.23 mm mask-pad gap), drill 0.8 mm")
+	(property "Reference" "JM2"
+		(at 0 -3 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "66c0048e-9969-4026-b407-2cba78b71215")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Value" "MOTOR2"
+		(at 0 3 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "dc49d5e7-8469-4027-aee4-f89c520131f1")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "6a57c1de-8a88-4e62-b209-d58cf89abc78")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a58f3635-a707-41d9-b319-70e7e6b20002")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Rating" "モーター線はんだ付け"
+		(at 0 0 180)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "9e1e8b3f-d090-447d-abc3-2c9022c905fa")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "MPN" ""
+		(at 0 0 180)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "338d4ecb-eef9-4d4a-b09d-616d44f74ce7")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "LCSC" ""
+		(at 0 0 180)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "60fa728c-a002-4016-b7e7-b1996caef70c")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Note" "1=+(VBAT) 2=-(ドレイン)"
+		(at 0 0 180)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "be26b32d-0f2e-4442-8265-99eae9bdfdce")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_circle
+		(center -2.2 0)
+		(end -1.64 0)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "d0ec4ed4-f418-463e-b2f8-4accc54df839")
+	)
+	(fp_circle
+		(center 2.2 0)
+		(end 2.76 0)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "a214395d-6020-471a-ab94-93f0bd5c0b7f")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 -1.45 0)
+		(layer "F.Fab")
+		(uuid "f354676f-bb69-4224-9f5b-9a437a67a7cd")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.1)
+			)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at 2.2 0)
+		(size 1.5 1.5)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(zone_connect 1)
+		(thermal_bridge_width 0.8)
+		(thermal_gap 0.2)
+		(uuid "db9ebd71-c4dc-404a-9397-cca819f4edf0")
+	)
+	(pad "2" thru_hole circle
+		(at -2.2 0)
+		(size 1.5 1.5)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(zone_connect 1)
+		(thermal_bridge_width 0.8)
+		(thermal_gap 0.2)
+		(uuid "bb2175d0-e5a3-4027-979e-939968fa5809")
+	)
+	(embedded_fonts no)
+)

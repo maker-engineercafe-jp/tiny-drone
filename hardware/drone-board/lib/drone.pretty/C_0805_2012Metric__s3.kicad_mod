@@ -1,12 +1,14 @@
-(footprint "C_0805_2012Metric_NoSilk"
+(footprint "C_0805_2012Metric__s3"
 	(version 20241229)
-	(generator "kicad-footprint-generator")
+	(generator "pcbnew")
+	(generator_version "9.0")
 	(layer "F.Cu")
 	(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
 	(tags "capacitor")
 	(property "Reference" "REF**"
 		(at 0 -1.68 0)
 		(layer "F.SilkS")
+		(uuid "055eaea6-ddf0-4cbd-a440-9666492061ef")
 		(effects
 			(font
 				(size 1 1)
@@ -17,9 +19,34 @@
 	(property "Value" "C_0805_2012Metric"
 		(at 0 1.68 0)
 		(layer "F.Fab")
+		(uuid "4742f559-6e1d-475a-9822-d029d49b8911")
 		(effects
 			(font
 				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0026c0bb-c457-41b0-aff7-5029a61b24a4")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9fd1a906-bfb4-4318-8c7e-baec97521df1")
+		(effects
+			(font
+				(size 1.27 1.27)
 				(thickness 0.15)
 			)
 		)
@@ -34,6 +61,7 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
+		(uuid "6b5df225-162d-4556-8bc4-ea9161b757ff")
 	)
 	(fp_rect
 		(start -1 -0.625)
@@ -44,10 +72,12 @@
 		)
 		(fill no)
 		(layer "F.Fab")
+		(uuid "e9de2909-3df1-4668-9e52-911e66162ee2")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 0)
 		(layer "F.Fab")
+		(uuid "c43c7fca-e31f-4614-8a54-7ba8c21951b7")
 		(effects
 			(font
 				(size 0.5 0.5)
@@ -60,12 +90,14 @@
 		(size 1 1.45)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
+		(uuid "55c8a3ff-8771-40e9-81ae-037658d73223")
 	)
 	(pad "2" smd roundrect
 		(at 0.95 0)
 		(size 1 1.45)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
+		(uuid "37b8b1b2-a740-4da4-819d-d72370e5d16e")
 	)
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
