@@ -1,0 +1,22 @@
+partdown 3
+part "Propeller d75" {
+  material "PLA"
+  color "#e8e8e8"
+  mass 0.5 g
+  bought
+  // ハブ
+  sketch hub_s on xy(2 mm) {
+    s0 = circle(d: 4 mm)
+  }
+  hub = extrude(hub_s, 3 mm)
+  // 2枚羽根(z=2〜5の包絡を板で表す)
+  sketch blades_s on xy(2 mm) {
+    s0 = slot(from: [-33.5 mm, 0], to: [33.5 mm, 0], width: 8 mm)
+  }
+  blades = extrude(blades_s, 3 mm)
+  sketch shaft_hole_s on xy(5.5 mm) {
+    s0 = circle(d: 1 mm)
+  }
+  shaft_hole = cut(shaft_hole_s, depth: 4 mm)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

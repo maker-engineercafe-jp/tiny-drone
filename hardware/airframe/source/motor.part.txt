@@ -1,0 +1,18 @@
+partdown 3
+part "Motor 8520" {
+  material "1018 steel"
+  color "#9aa0a6"
+  mass 5 g
+  bought
+  // 外形φ8.5×20
+  sketch can_s on xy(-21 mm) {
+    s0 = circle(d: 8.5 mm)
+  }
+  can = extrude(can_s, 20 mm)
+  // 軸
+  sketch shaft_s on xy(-1 mm) {
+    s0 = circle(d: 1 mm)
+  }
+  shaft = extrude(shaft_s, 5.5 mm)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

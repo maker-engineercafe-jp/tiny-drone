@@ -1,0 +1,460 @@
+partdown 3
+part "Fit test (motor tube + arm root)" {
+  material "PETG"
+  color "#c9ced3"
+  made by print(walls: 2, infill: 100, supports: false)
+
+  param tube_bore = 8.7 mm in 8.6..8.9 mm "モーター筒の内径(モーターφ8.5との直径すきま0.2)"
+  param post_hole = 1.7 mm in 1.5..1.9 mm "M2タッピングの下穴径"
+  param claw_t = 0.8 mm in 0.8..1 mm "基板の爪の厚さ"
+  param engage = 0.5 mm in 0.5..0.7 mm "基板の爪の掛かり代"
+
+  // 前の側壁。上縁と下縁を通し、間はワーレン状の三角窓で軽くする
+  sketch front_wall_plan on xz(11.65 mm) {
+    s0 = rect(59.2 mm, 14.6 mm, center: [0, -7.3 mm])
+    s1 = offset(offset(polygon([[-2.6 mm, -10.6 mm], [7.8 mm, -10.6 mm], [2.6 mm, -1.6 mm]]), -1.6 mm), 0.8 mm)
+    s2 = offset(offset(polygon([[2.6 mm, -1.6 mm], [13 mm, -1.6 mm], [7.8 mm, -10.6 mm]]), -1.6 mm), 0.8 mm)
+    s3 = offset(offset(polygon([[7.8 mm, -10.6 mm], [18.2 mm, -10.6 mm], [13 mm, -1.6 mm]]), -1.6 mm), 0.8 mm)
+    outline = s0 - (s1 + s2 + s3)
+  }
+  front_wall = extrude(front_wall_plan, 2 mm)
+  // 後ろの側壁。上縁と下縁を通し、間はワーレン状の三角窓で軽くする
+  sketch back_wall_plan on xz(-13.65 mm) {
+    s0 = rect(59.2 mm, 14.6 mm, center: [0, -7.3 mm])
+    s1 = offset(offset(polygon([[-18.2 mm, -1.6 mm], [-7.8 mm, -1.6 mm], [-13 mm, -10.6 mm]]), -1.6 mm), 0.8 mm)
+    s2 = offset(offset(polygon([[-13 mm, -10.6 mm], [-2.6 mm, -10.6 mm], [-7.8 mm, -1.6 mm]]), -1.6 mm), 0.8 mm)
+    s3 = offset(offset(polygon([[-7.8 mm, -1.6 mm], [2.6 mm, -1.6 mm], [-2.6 mm, -10.6 mm]]), -1.6 mm), 0.8 mm)
+    s4 = offset(offset(polygon([[-2.6 mm, -10.6 mm], [7.8 mm, -10.6 mm], [2.6 mm, -1.6 mm]]), -1.6 mm), 0.8 mm)
+    s5 = offset(offset(polygon([[2.6 mm, -1.6 mm], [13 mm, -1.6 mm], [7.8 mm, -10.6 mm]]), -1.6 mm), 0.8 mm)
+    s6 = offset(offset(polygon([[7.8 mm, -10.6 mm], [18.2 mm, -10.6 mm], [13 mm, -1.6 mm]]), -1.6 mm), 0.8 mm)
+    outline = s0 - (s1 + s2 + s3 + s4 + s5 + s6)
+  }
+  back_wall = extrude(back_wall_plan, 2 mm)
+  // 両端の上の梁。基板とPH2.0ソケットを避けた外側に置く
+  sketch top_beam_plan on xy(-1.6 mm) {
+    s0 = rect(1.6 mm, 27.3 mm, center: [28.8 mm, 0])
+    s1 = rect(1.6 mm, 27.3 mm, center: [-28.8 mm, 0])
+  }
+  top_beams = extrude(top_beam_plan, 1.6 mm)
+  // 両端の下の梁。幅を広げて、側壁の前後方向のずれ(ねじれ)を抑える
+  sketch low_beam_plan on xy(-10.4 mm) {
+    s0 = rect(1.6 mm, 27.3 mm, center: [28.8 mm, 0])
+    s1 = rect(1.6 mm, 27.3 mm, center: [-28.8 mm, 0])
+  }
+  low_beams = extrude(low_beam_plan, 1.4 mm)
+  // 端の枠の内側の四隅の45度の面取り(入隅の応力集中を逃がす)
+  sketch corner_top_s on xy(-1.6 mm) {
+    s0 = polygon([[28.05 mm, 11.7 mm], [26.4 mm, 11.7 mm], [28.05 mm, 10.05 mm]])
+    s1 = polygon([[28.05 mm, -11.7 mm], [26.4 mm, -11.7 mm], [28.05 mm, -10.05 mm]])
+    s2 = polygon([[-28.05 mm, 11.7 mm], [-26.4 mm, 11.7 mm], [-28.05 mm, 10.05 mm]])
+    s3 = polygon([[-28.05 mm, -11.7 mm], [-26.4 mm, -11.7 mm], [-28.05 mm, -10.05 mm]])
+  }
+  corner_top = extrude(corner_top_s, 1.6 mm)
+  sketch corner_low_s on xy(-10.4 mm) {
+    s0 = polygon([[28.05 mm, 11.7 mm], [26.4 mm, 11.7 mm], [28.05 mm, 10.05 mm]])
+    s1 = polygon([[28.05 mm, -11.7 mm], [26.4 mm, -11.7 mm], [28.05 mm, -10.05 mm]])
+    s2 = polygon([[-28.05 mm, 11.7 mm], [-26.4 mm, 11.7 mm], [-28.05 mm, 10.05 mm]])
+    s3 = polygon([[-28.05 mm, -11.7 mm], [-26.4 mm, -11.7 mm], [-28.05 mm, -10.05 mm]])
+  }
+  corner_low = extrude(corner_low_s, 1.4 mm)
+  // 基板の受け柱。下面が基板の上面を受ける
+  sketch post_plan on xy(-8 mm) {
+    s0 = circle(d: 4.4 mm, center: [23.75 mm, 9.5 mm])
+    s1 = circle(d: 4.4 mm, center: [23.75 mm, -9.5 mm])
+    s2 = circle(d: 4.4 mm, center: [-23.75 mm, 9.5 mm])
+    s3 = circle(d: 4.4 mm, center: [-23.75 mm, -9.5 mm])
+  }
+  posts = extrude(post_plan, 8 mm)
+  // 爪のたわみ代を空けるため、柱の外側を平らに落とす
+  sketch post_flat_plan on xy(0 mm) {
+    s0 = rect(7 mm, 0.44 mm, center: [23.5 mm, 11.42 mm])
+    s1 = rect(7 mm, 0.44 mm, center: [-23.5 mm, 11.42 mm])
+    s2 = rect(7 mm, 0.44 mm, center: [23.5 mm, -11.42 mm])
+    s3 = rect(7 mm, 0.44 mm, center: [-23.5 mm, -11.42 mm])
+  }
+  post_flats = cut(post_flat_plan, depth: 8 mm)
+  // 柱を両端の梁につなぐリブ
+  sketch post_rib_plan on xy(-3 mm) {
+    s0 = rect(3.8 mm, 1.2 mm, center: [26.5 mm, 9.5 mm])
+    s1 = rect(3.8 mm, 1.2 mm, center: [26.5 mm, -9.5 mm])
+    s2 = rect(3.8 mm, 1.2 mm, center: [-26.5 mm, 9.5 mm])
+    s3 = rect(3.8 mm, 1.2 mm, center: [-26.5 mm, -9.5 mm])
+  }
+  post_ribs = extrude(post_rib_plan, 3 mm)
+  // M2タッピングの下穴。基板の下からねじ込む
+  sketch post_hole_plan on xy(-2 mm) {
+    s0 = circle(d: post_hole, center: [23.75 mm, 9.5 mm])
+    s1 = circle(d: post_hole, center: [23.75 mm, -9.5 mm])
+    s2 = circle(d: post_hole, center: [-23.75 mm, 9.5 mm])
+    s3 = circle(d: post_hole, center: [-23.75 mm, -9.5 mm])
+  }
+  post_holes = cut(post_hole_plan, depth: 6.5 mm)
+  // 基板を下から傾けて入れるとき、PH2.0ソケットが通れるように左後ろの柱の下の角を欠く
+  sketch socket_notch_s on xy(-7 mm) {
+    s0 = rect(4.9 mm, 0.85 mm, center: [23.75 mm, 7.425 mm])
+  }
+  socket_notch = cut(socket_notch_s, depth: 1.05 mm)
+  // モーター筒の外形
+  frame tube_f = place(origin: [42 mm, 42 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch tube_s on tube_f {
+    s0 = polygon([[0, 0], [5.35 mm, 0], [5.35 mm, -11.6 mm], [5.175 mm, -11.775 mm], [5.175 mm, -22 mm], [0, -22 mm]])
+  }
+  tube = revolve(tube_s, axis: y)
+  // 上弦・斜材・上面つなぎ材(最適化したトラス。節点は arm.json)
+  frame top_chord_in_f = place(origin: [16.973495 mm, 12.270073 mm, -0.65 mm], z: [0.585005012, 0.811029676, 0], x: [-0.811029676, 0.585005012, 0])
+  sketch top_chord_in_s on top_chord_in_f {
+    s0 = rect(1.5 mm, 1.3 mm)
+  }
+  top_chord_in = sweep(top_chord_in_s, along: [[16.973495 mm, 12.270073 mm, -0.65 mm], [21.9 mm, 19.1 mm, -0.65 mm], [28.5 mm, 28.1 mm, -0.65 mm], [34.3 mm, 36.1 mm, -0.65 mm], [37.33728 mm, 40.222022 mm, -0.65 mm]], bend: 0)
+  frame top_chord_out_f = place(origin: [26.104045 mm, 12.248982 mm, -0.65 mm], z: [0.551061535, 0.83446461, 0], x: [-0.83446461, 0.551061535, 0])
+  sketch top_chord_out_s on top_chord_out_f {
+    s0 = rect(1.5 mm, 1.3 mm)
+  }
+  top_chord_out = sweep(top_chord_out_s, along: [[26.104045 mm, 12.248982 mm, -0.65 mm], [30.1 mm, 18.3 mm, -0.65 mm], [35.2 mm, 26.3 mm, -0.65 mm], [39.8 mm, 33.3 mm, -0.65 mm], [42.110197 mm, 37.040319 mm, -0.65 mm]], bend: 0)
+  // 斜材は2本のジグザグ(丸断面φ1.45: 元の1.4x1.2と断面積がほぼ同じ)
+  web_in = tube(along: [[23.8 mm, 13 mm, -12.8 mm], [21.9 mm, 19.1 mm, -0.65 mm], [28.6 mm, 23.7 mm, -12 mm], [28.5 mm, 28.1 mm, -0.65 mm], [33.4 mm, 31.3 mm, -12.1 mm], [34.3 mm, 36.1 mm, -0.65 mm], [37.8 mm, 38.3 mm, -12.1 mm]], d: 1.45 mm, bend: 0)
+  web_out = tube(along: [[23.8 mm, 13 mm, -12.8 mm], [30.1 mm, 18.3 mm, -0.65 mm], [31.3 mm, 22 mm, -12 mm], [35.2 mm, 26.3 mm, -0.65 mm], [36.1 mm, 29.6 mm, -12.1 mm], [39.8 mm, 33.3 mm, -0.65 mm], [40.5 mm, 36.6 mm, -12.1 mm]], d: 1.45 mm, bend: 0)
+  // 上面のつなぎ材(上面がz=0)
+  frame lacing_f = place(origin: [26.783101 mm, 12.762358 mm, -0.65 mm], z: [-0.610338142, 0.792140993, 0], x: [-0.792140993, -0.610338142, 0])
+  sketch lacing_s on lacing_f {
+    s0 = rect(1.3 mm, 1.3 mm)
+  }
+  lacing = sweep(lacing_s, along: [[26.783101 mm, 12.762358 mm, -0.65 mm], [21.9 mm, 19.1 mm, -0.65 mm], [35.2 mm, 26.3 mm, -0.65 mm], [34.3 mm, 36.1 mm, -0.65 mm], [42.199069 mm, 36.723611 mm, -0.65 mm]], bend: 0)
+  // 下弦は上が開いたU字の配線溝
+  frame groove_chord_f = place(origin: [23.318822 mm, 12.239429 mm, -12.8 mm], z: [0.534641713, 0.845078836, 0], x: [-0.845078836, 0.534641713, 0])
+  sketch groove_chord_s on groove_chord_f {
+    s0 = polygon([[-2 mm, -0.853 mm], [2 mm, -0.853 mm], [2 mm, 1.347 mm], [1.2 mm, 1.347 mm], [1.2 mm, -0.053 mm], [-1.2 mm, -0.053 mm], [-1.2 mm, 1.347 mm], [-2 mm, 1.347 mm]])
+  }
+  groove_chord = sweep(groove_chord_s, along: [[23.318822 mm, 12.239429 mm, -12.8 mm], [30 mm, 22.8 mm, -12.8 mm], [34.8 mm, 30.5 mm, -12.8 mm], [37.3 mm, 34.5 mm, -12.8 mm], [39.414021 mm, 37.837928 mm, -12.8 mm]], bend: 0)
+  // 着陸足の柱と先端の球(下端 z=-26)。柱と球を1回の回転で作る
+  frame foot_f = place(origin: [37.3 mm, 34.5 mm, -24 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch foot_s on foot_f {
+    s0 = path([0, -2 mm], arc([1.561 mm, 1.25 mm], through: [2 mm, 0]), line([1.25 mm, 1.25 mm]), line([1.25 mm, 11.6 mm]), line([0, 11.6 mm]))
+  }
+  foot = revolve(foot_s, axis: y)
+  // 足の柱を筒へ支える控え2本
+  braces = tube(along: [[37.6 mm, 38.9 mm, -17.6 mm], [37.3 mm, 34.5 mm, -22.1 mm], [41.1 mm, 36.7 mm, -17.6 mm]], d: 1.2 mm, bend: 0)
+  // 回り止めの板ばねになる部分を外へ0.5盛る
+  frame leaf_boss_f = place(origin: [39.882469 mm, 43.328933 mm, 0], z: [0.847012324, -0.531573252, 0], x: [0.531573252, 0.847012324, 0])
+  sketch leaf_boss_s on leaf_boss_f {
+    s0 = polygon([[4.6 mm, -17 mm], [5.85 mm, -17 mm], [5.85 mm, -6.5 mm], [5.35 mm, -6 mm], [4.6 mm, -6 mm]])
+  }
+  leaf_boss = extrude(leaf_boss_s, 5 mm)
+  // ガードのクリップを下から受ける平らな止め(上面 z=-5.1)
+  frame guard_stop_f = place(origin: [42 mm, 42 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch guard_stop_s on guard_stop_f {
+    s0 = polygon([[5.2 mm, -5.1 mm], [5.85 mm, -5.1 mm], [5.85 mm, -5.4 mm], [5.2 mm, -6.05 mm]])
+  }
+  guard_stop = revolve(guard_stop_s, axis: y)
+  // クリップの上を押さえる鍔。上下の荷重をここと下の止めで受ける(ガードは横から差す)
+  frame guard_flange_f = place(origin: [42 mm, 42 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch guard_flange_s on guard_flange_f {
+    s0 = polygon([[5.2 mm, -0.8 mm], [5.95 mm, -0.8 mm], [5.95 mm, 0], [5.2 mm, 0]])
+  }
+  guard_flange = revolve(guard_flange_s, axis: y)
+  // ガードの回り止めの縦リブ(外向き45度)
+  frame guard_key_f = place(origin: [41.575736 mm, 42.424264 mm, 0], z: [0.707106781, -0.707106781, 0], x: [0.707106781, 0.707106781, 0])
+  sketch guard_key_s on guard_key_f {
+    s0 = polygon([[5 mm, -5 mm], [6.15 mm, -5 mm], [6.15 mm, 0], [5 mm, 0]])
+  }
+  guard_key = extrude(guard_key_s, 1.2 mm)
+  // モーター穴。下から差し込む
+  sketch bore_plan on xy(-1 mm) {
+    s0 = circle(d: tube_bore, center: [42 mm, 42 mm])
+  }
+  bore = cut(bore_plan, depth: 24 mm)
+  // 上端の縁の中心穴(軸が通る。縁がモーターの浮力を受ける)
+  sketch lip_plan on xy(0.5 mm) {
+    s0 = circle(d: 6 mm, center: [42 mm, 42 mm])
+  }
+  shaft_window = cut(lip_plan, depth: 2 mm)
+  // 筒の肉抜き窓。下の端は45度の三角でサポート不要
+  frame window0_f = place(origin: [43.427514 mm, 35.761234 mm, 0], z: [0.223049107, -0.97480721, 0], x: [0.97480721, 0.223049107, 0])
+  sketch window0_s on window0_f {
+    s0 = polygon([[-1.4 mm, -6.2 mm], [1.4 mm, -6.2 mm], [1.4 mm, -8.4 mm], [0, -9.9 mm], [-1.4 mm, -8.4 mm]])
+    s1 = polygon([[-1.4 mm, -14 mm], [1.4 mm, -14 mm], [1.4 mm, -18 mm], [0, -19.5 mm], [-1.4 mm, -18 mm]])
+  }
+  window0 = cut(window0_s, depth: 2.4 mm)
+  frame window1_f = place(origin: [35.761234 mm, 40.572486 mm, 0], z: [-0.97480721, -0.223049107, 0], x: [0.223049107, -0.97480721, 0])
+  sketch window1_s on window1_f {
+    s0 = polygon([[-1.4 mm, -6.2 mm], [1.4 mm, -6.2 mm], [1.4 mm, -8.4 mm], [0, -9.9 mm], [-1.4 mm, -8.4 mm]])
+    s1 = polygon([[-1.4 mm, -14 mm], [1.4 mm, -14 mm], [1.4 mm, -18 mm], [0, -19.5 mm], [-1.4 mm, -18 mm]])
+  }
+  window1 = cut(window1_s, depth: 2.4 mm)
+  // モーターを保持する爪2本の両脇のすり割り
+  frame claw_slit0_f = place(origin: [47.420879 mm, 38.597931 mm, 0], z: [0.847012324, -0.531573252, 0], x: [0.531573252, 0.847012324, 0])
+  sketch claw_slit0_s on claw_slit0_f {
+    s0 = rect(0.8 mm, 11.8 mm, center: [1.9 mm, -17.1 mm])
+    s1 = rect(0.8 mm, 11.8 mm, center: [-1.9 mm, -17.1 mm])
+  }
+  claw_slit0 = cut(claw_slit0_s, depth: 2.4 mm)
+  frame claw_slit1_f = place(origin: [36.579121 mm, 45.402069 mm, 0], z: [-0.847012324, 0.531573252, 0], x: [-0.531573252, -0.847012324, 0])
+  sketch claw_slit1_s on claw_slit1_f {
+    s0 = rect(0.8 mm, 11.8 mm, center: [1.9 mm, -17.1 mm])
+    s1 = rect(0.8 mm, 11.8 mm, center: [-1.9 mm, -17.1 mm])
+  }
+  claw_slit1 = cut(claw_slit1_s, depth: 2.4 mm)
+  // 爪の外側を削って厚さ0.9にする(差し込みのひずみを1%以下に)
+  frame claw_thin0_f = place(origin: [47.420879 mm, 38.597931 mm, 0], z: [0.847012324, -0.531573252, 0], x: [0.531573252, 0.847012324, 0])
+  sketch claw_thin0_s on claw_thin0_f {
+    s0 = rect(3.2 mm, 11.8 mm, center: [0, -17.1 mm])
+  }
+  claw_thin0 = cut(claw_thin0_s, depth: 1.15 mm)
+  frame claw_thin1_f = place(origin: [36.579121 mm, 45.402069 mm, 0], z: [-0.847012324, 0.531573252, 0], x: [-0.531573252, -0.847012324, 0])
+  sketch claw_thin1_s on claw_thin1_f {
+    s0 = rect(3.2 mm, 11.8 mm, center: [0, -17.1 mm])
+  }
+  claw_thin1 = cut(claw_thin1_s, depth: 1.15 mm)
+  // 爪の掛かり。上面は平らで抜け止め、下面は斜めの導入面
+  frame motor_hook0_f = place(origin: [42.79736 mm, 43.270518 mm, 0], z: [-0.531573252, -0.847012324, 0], x: [0.847012324, -0.531573252, 0])
+  sketch motor_hook0_s on motor_hook0_f {
+    s0 = polygon([[4.6 mm, -21.05 mm], [3.55 mm, -21.05 mm], [3.55 mm, -21.15 mm], [4.35 mm, -22 mm], [4.6 mm, -22 mm]])
+  }
+  motor_hook0 = extrude(motor_hook0_s, 3 mm)
+  frame motor_hook1_f = place(origin: [41.20264 mm, 40.729482 mm, 0], z: [0.531573252, 0.847012324, -0], x: [-0.847012324, 0.531573252, 0])
+  sketch motor_hook1_s on motor_hook1_f {
+    s0 = polygon([[4.6 mm, -21.05 mm], [3.55 mm, -21.05 mm], [3.55 mm, -21.15 mm], [4.35 mm, -22 mm], [4.6 mm, -22 mm]])
+  }
+  motor_hook1 = extrude(motor_hook1_s, 3 mm)
+  // 板ばねの両脇と下端のすり割り
+  frame leaf_slit_f = place(origin: [45.402069 mm, 47.420879 mm, 0], z: [0.531573252, 0.847012324, 0], x: [-0.847012324, 0.531573252, 0])
+  sketch leaf_slit_s on leaf_slit_f {
+    s0 = rect(0.8 mm, 11.6 mm, center: [2.9 mm, -12 mm])
+    s1 = rect(0.8 mm, 11.6 mm, center: [-2.9 mm, -12 mm])
+    s2 = rect(6.6 mm, 0.8 mm, center: [0, -17.4 mm])
+  }
+  leaf_slits = cut(leaf_slit_s, depth: 2.4 mm)
+  // 板ばね先端の突起(内側へ0.4)
+  frame leaf_bump_f = place(origin: [40.729482 mm, 42.79736 mm, 0], z: [0.847012324, -0.531573252, 0], x: [0.531573252, 0.847012324, 0])
+  sketch leaf_bump_s on leaf_bump_f {
+    s0 = polygon([[4.7 mm, -15.2 mm], [4.4 mm, -15.2 mm], [3.95 mm, -15.75 mm], [3.95 mm, -16.35 mm], [4.4 mm, -16.85 mm], [4.7 mm, -16.85 mm]])
+  }
+  leaf_bump = extrude(leaf_bump_s, 3 mm)
+  // 斜材が配線溝へはみ出した分を溝の内面で切り落とす
+  frame wire_channel_f = place(origin: [25.403925 mm, 15.535237 mm, -12.8 mm], z: [0.534641713, 0.845078836, 0], x: [-0.845078836, 0.534641713, 0])
+  sketch wire_channel_s on wire_channel_f {
+    s0 = rect(2.4 mm, 2.453 mm, center: [0, 1.1735 mm])
+  }
+  wire_channel = cut(wire_channel_s, along: [[25.403925 mm, 15.535237 mm, -12.8 mm], [30 mm, 22.8 mm, -12.8 mm], [34.8 mm, 30.5 mm, -12.8 mm], [37.3 mm, 34.5 mm, -12.8 mm], [38.557938 mm, 36.486217 mm, -12.8 mm]], bend: 0)
+  // 線が抜けないための小さな返し(左右交互に3か所。上面は45度の導入面)
+  frame barb0_f = place(origin: [27.64942 mm, 19.084568 mm, -12.8 mm], z: [0.534641713, 0.845078836, 0], x: [-0.845078836, 0.534641713, 0])
+  sketch barb0_s on barb0_f {
+    s0 = polygon([[1.6 mm, 1.347 mm], [1.2 mm, 1.347 mm], [0.7 mm, 0.847 mm], [1.6 mm, 0.847 mm]])
+  }
+  wire_barb0 = extrude(barb0_s, 1.2 mm)
+  frame barb1_f = place(origin: [32.541062 mm, 26.876288 mm, -12.8 mm], z: [0.529007927, 0.848616883, 0], x: [-0.848616883, 0.529007927, 0])
+  sketch barb1_s on barb1_f {
+    s0 = polygon([[-1.6 mm, 1.347 mm], [-1.2 mm, 1.347 mm], [-0.7 mm, 0.847 mm], [-1.6 mm, 0.847 mm]])
+  }
+  wire_barb1 = extrude(barb1_s, 1.2 mm)
+  frame barb2_f = place(origin: [36.564823 mm, 33.323716 mm, -12.8 mm], z: [0.52999894, 0.847998304, 0], x: [-0.847998304, 0.52999894, 0])
+  sketch barb2_s on barb2_f {
+    s0 = polygon([[1.6 mm, 1.347 mm], [1.2 mm, 1.347 mm], [0.7 mm, 0.847 mm], [1.6 mm, 0.847 mm]])
+  }
+  wire_barb2 = extrude(barb2_s, 1.2 mm)
+  // 残り3本のアーム・筒・足は左右と前後の鏡映
+  right0 = mirror(tube + top_chord_in + top_chord_out + web_in + web_out + lacing + groove_chord + foot + braces + leaf_boss + guard_stop + guard_flange, across: yz)
+  right1 = mirror(guard_key + bore + shaft_window + window0 + window1 + claw_slit0 + claw_slit1 + claw_thin0 + claw_thin1 + motor_hook0 + motor_hook1 + leaf_slits, across: yz)
+  right2 = mirror(leaf_bump + wire_channel + wire_barb0 + wire_barb1 + wire_barb2, across: yz)
+  front0 = mirror(tube + top_chord_in + top_chord_out + web_in + web_out + lacing + groove_chord + foot + braces + leaf_boss + guard_stop + guard_flange, across: xz)
+  front1 = mirror(guard_key + bore + shaft_window + window0 + window1 + claw_slit0 + claw_slit1 + claw_thin0 + claw_thin1 + motor_hook0 + motor_hook1 + leaf_slits, across: xz)
+  front2 = mirror(leaf_bump + wire_channel + wire_barb0 + wire_barb1 + wire_barb2, across: xz)
+  front_right0 = mirror(right0, across: xz)
+  front_right1 = mirror(right1, across: xz)
+  front_right2 = mirror(right2, across: xz)
+  // 上面(印刷ベッド面)より上にはみ出した斜材の端を落とす
+  top_trim = cut(above: xy(0 mm))
+  // 胴体の内側へ出たアーム根元を落とす(電池トレイの通り道)
+  sketch inner_clear_plan on xy(-11 mm) {
+    s0 = rect(56 mm, 23.3 mm, center: [0, 0])
+  }
+  inner_clearance = cut(inner_clear_plan, depth: 9 mm)
+  // 上面のジグザグの桟。2枚の側壁がねじれるのを抑える(部品の上を通る)
+  sketch top_strut_s on xy(-1.6 mm) {
+    s0 = stroke([[-28.8 mm, 12.2 mm], [-9.5 mm, -12.2 mm], [9.5 mm, 12.2 mm], [28.8 mm, -12.2 mm]], width: 1.1 mm)
+    s1 = stroke([[-28.8 mm, -12.2 mm], [-9.5 mm, 12.2 mm], [9.5 mm, -12.2 mm], [17 mm, 12.2 mm]], width: 1.1 mm)
+  }
+  top_struts = extrude(top_strut_s, 1.6 mm)
+  // 両端の面の筋交い。四角い断面がつぶれる変形を抑える
+  sketch end_brace_left_s on yz(28 mm) {
+    s0 = stroke([[-12.4 mm, -0.6 mm], [12.4 mm, -9.8 mm]], width: 1 mm)
+    s1 = stroke([[-12.4 mm, -9.8 mm], [12.4 mm, -0.6 mm]], width: 1 mm)
+  }
+  end_brace_left = extrude(end_brace_left_s, 1.6 mm)
+  sketch end_brace_right_s on yz(-29.6 mm) {
+    s0 = stroke([[-12.4 mm, -0.6 mm], [12.4 mm, -9.8 mm]], width: 1 mm)
+    s1 = stroke([[-12.4 mm, -9.8 mm], [12.4 mm, -0.6 mm]], width: 1 mm)
+  }
+  end_brace_right = extrude(end_brace_right_s, 1.6 mm)
+  // 電池トレイの溝。奥の面の1mmピッチのV歯で前後位置が決まる
+  sketch tray_groove_plan on xy(-12 mm) {
+    s0 = polygon([[-19 mm, 11 mm], [-19 mm, 12.15 mm], [-18.45 mm, 12.15 mm], [-18.05 mm, 12.55 mm], [-17.95 mm, 12.55 mm], [-17.55 mm, 12.15 mm], [-17.45 mm, 12.15 mm], [-17.05 mm, 12.55 mm], [-16.95 mm, 12.55 mm], [-16.55 mm, 12.15 mm], [-16.45 mm, 12.15 mm], [-16.05 mm, 12.55 mm], [-15.95 mm, 12.55 mm], [-15.55 mm, 12.15 mm], [-15.45 mm, 12.15 mm], [-15.05 mm, 12.55 mm], [-14.95 mm, 12.55 mm], [-14.55 mm, 12.15 mm], [-14.45 mm, 12.15 mm], [-14.05 mm, 12.55 mm], [-13.95 mm, 12.55 mm], [-13.55 mm, 12.15 mm], [-13.45 mm, 12.15 mm], [-13.05 mm, 12.55 mm], [-12.95 mm, 12.55 mm], [-12.55 mm, 12.15 mm], [-12.45 mm, 12.15 mm], [-12.05 mm, 12.55 mm], [-11.95 mm, 12.55 mm], [-11.55 mm, 12.15 mm], [-11.45 mm, 12.15 mm], [-11.05 mm, 12.55 mm], [-10.95 mm, 12.55 mm], [-10.55 mm, 12.15 mm], [-10.45 mm, 12.15 mm], [-10.05 mm, 12.55 mm], [-9.95 mm, 12.55 mm], [-9.55 mm, 12.15 mm], [-9.45 mm, 12.15 mm], [-9.05 mm, 12.55 mm], [-8.95 mm, 12.55 mm], [-8.55 mm, 12.15 mm], [-8.45 mm, 12.15 mm], [-8.05 mm, 12.55 mm], [-7.95 mm, 12.55 mm], [-7.55 mm, 12.15 mm], [-7.45 mm, 12.15 mm], [-7.05 mm, 12.55 mm], [-6.95 mm, 12.55 mm], [-6.55 mm, 12.15 mm], [-6.45 mm, 12.15 mm], [-6.05 mm, 12.55 mm], [-5.95 mm, 12.55 mm], [-5.55 mm, 12.15 mm], [-5.45 mm, 12.15 mm], [-5.05 mm, 12.55 mm], [-4.95 mm, 12.55 mm], [-4.55 mm, 12.15 mm], [-4.45 mm, 12.15 mm], [-4.05 mm, 12.55 mm], [-3.95 mm, 12.55 mm], [-3.55 mm, 12.15 mm], [-3.45 mm, 12.15 mm], [-3.05 mm, 12.55 mm], [-2.95 mm, 12.55 mm], [-2.55 mm, 12.15 mm], [-2.45 mm, 12.15 mm], [-2.05 mm, 12.55 mm], [-1.95 mm, 12.55 mm], [-1.55 mm, 12.15 mm], [-1.45 mm, 12.15 mm], [-1.05 mm, 12.55 mm], [-0.95 mm, 12.55 mm], [-0.55 mm, 12.15 mm], [-0.45 mm, 12.15 mm], [-0.05 mm, 12.55 mm], [0.05 mm, 12.55 mm], [0.45 mm, 12.15 mm], [0.55 mm, 12.15 mm], [0.95 mm, 12.55 mm], [1.05 mm, 12.55 mm], [1.45 mm, 12.15 mm], [1.55 mm, 12.15 mm], [1.95 mm, 12.55 mm], [2.05 mm, 12.55 mm], [2.45 mm, 12.15 mm], [2.55 mm, 12.15 mm], [2.95 mm, 12.55 mm], [3.05 mm, 12.55 mm], [3.45 mm, 12.15 mm], [3.55 mm, 12.15 mm], [3.95 mm, 12.55 mm], [4.05 mm, 12.55 mm], [4.45 mm, 12.15 mm], [4.55 mm, 12.15 mm], [4.95 mm, 12.55 mm], [5.05 mm, 12.55 mm], [5.45 mm, 12.15 mm], [5.55 mm, 12.15 mm], [5.95 mm, 12.55 mm], [6.05 mm, 12.55 mm], [6.45 mm, 12.15 mm], [6.55 mm, 12.15 mm], [6.95 mm, 12.55 mm], [7.05 mm, 12.55 mm], [7.45 mm, 12.15 mm], [7.55 mm, 12.15 mm], [7.95 mm, 12.55 mm], [8.05 mm, 12.55 mm], [8.45 mm, 12.15 mm], [8.55 mm, 12.15 mm], [8.95 mm, 12.55 mm], [9.05 mm, 12.55 mm], [9.45 mm, 12.15 mm], [9.55 mm, 12.15 mm], [9.95 mm, 12.55 mm], [10.05 mm, 12.55 mm], [10.45 mm, 12.15 mm], [10.55 mm, 12.15 mm], [10.95 mm, 12.55 mm], [11.05 mm, 12.55 mm], [11.45 mm, 12.15 mm], [11.55 mm, 12.15 mm], [11.95 mm, 12.55 mm], [12.05 mm, 12.55 mm], [12.45 mm, 12.15 mm], [12.55 mm, 12.15 mm], [12.95 mm, 12.55 mm], [13.05 mm, 12.55 mm], [13.45 mm, 12.15 mm], [13.55 mm, 12.15 mm], [13.95 mm, 12.55 mm], [14.05 mm, 12.55 mm], [14.45 mm, 12.15 mm], [14.55 mm, 12.15 mm], [14.95 mm, 12.55 mm], [15.05 mm, 12.55 mm], [15.45 mm, 12.15 mm], [15.55 mm, 12.15 mm], [15.95 mm, 12.55 mm], [16.05 mm, 12.55 mm], [16.45 mm, 12.15 mm], [16.55 mm, 12.15 mm], [16.95 mm, 12.55 mm], [17.05 mm, 12.55 mm], [17.45 mm, 12.15 mm], [17.55 mm, 12.15 mm], [17.95 mm, 12.55 mm], [18.05 mm, 12.55 mm], [18.45 mm, 12.15 mm], [19 mm, 12.15 mm], [19 mm, 11 mm]])
+    s1 = polygon([[-19 mm, -11 mm], [-19 mm, -12.15 mm], [-18.45 mm, -12.15 mm], [-18.05 mm, -12.55 mm], [-17.95 mm, -12.55 mm], [-17.55 mm, -12.15 mm], [-17.45 mm, -12.15 mm], [-17.05 mm, -12.55 mm], [-16.95 mm, -12.55 mm], [-16.55 mm, -12.15 mm], [-16.45 mm, -12.15 mm], [-16.05 mm, -12.55 mm], [-15.95 mm, -12.55 mm], [-15.55 mm, -12.15 mm], [-15.45 mm, -12.15 mm], [-15.05 mm, -12.55 mm], [-14.95 mm, -12.55 mm], [-14.55 mm, -12.15 mm], [-14.45 mm, -12.15 mm], [-14.05 mm, -12.55 mm], [-13.95 mm, -12.55 mm], [-13.55 mm, -12.15 mm], [-13.45 mm, -12.15 mm], [-13.05 mm, -12.55 mm], [-12.95 mm, -12.55 mm], [-12.55 mm, -12.15 mm], [-12.45 mm, -12.15 mm], [-12.05 mm, -12.55 mm], [-11.95 mm, -12.55 mm], [-11.55 mm, -12.15 mm], [-11.45 mm, -12.15 mm], [-11.05 mm, -12.55 mm], [-10.95 mm, -12.55 mm], [-10.55 mm, -12.15 mm], [-10.45 mm, -12.15 mm], [-10.05 mm, -12.55 mm], [-9.95 mm, -12.55 mm], [-9.55 mm, -12.15 mm], [-9.45 mm, -12.15 mm], [-9.05 mm, -12.55 mm], [-8.95 mm, -12.55 mm], [-8.55 mm, -12.15 mm], [-8.45 mm, -12.15 mm], [-8.05 mm, -12.55 mm], [-7.95 mm, -12.55 mm], [-7.55 mm, -12.15 mm], [-7.45 mm, -12.15 mm], [-7.05 mm, -12.55 mm], [-6.95 mm, -12.55 mm], [-6.55 mm, -12.15 mm], [-6.45 mm, -12.15 mm], [-6.05 mm, -12.55 mm], [-5.95 mm, -12.55 mm], [-5.55 mm, -12.15 mm], [-5.45 mm, -12.15 mm], [-5.05 mm, -12.55 mm], [-4.95 mm, -12.55 mm], [-4.55 mm, -12.15 mm], [-4.45 mm, -12.15 mm], [-4.05 mm, -12.55 mm], [-3.95 mm, -12.55 mm], [-3.55 mm, -12.15 mm], [-3.45 mm, -12.15 mm], [-3.05 mm, -12.55 mm], [-2.95 mm, -12.55 mm], [-2.55 mm, -12.15 mm], [-2.45 mm, -12.15 mm], [-2.05 mm, -12.55 mm], [-1.95 mm, -12.55 mm], [-1.55 mm, -12.15 mm], [-1.45 mm, -12.15 mm], [-1.05 mm, -12.55 mm], [-0.95 mm, -12.55 mm], [-0.55 mm, -12.15 mm], [-0.45 mm, -12.15 mm], [-0.05 mm, -12.55 mm], [0.05 mm, -12.55 mm], [0.45 mm, -12.15 mm], [0.55 mm, -12.15 mm], [0.95 mm, -12.55 mm], [1.05 mm, -12.55 mm], [1.45 mm, -12.15 mm], [1.55 mm, -12.15 mm], [1.95 mm, -12.55 mm], [2.05 mm, -12.55 mm], [2.45 mm, -12.15 mm], [2.55 mm, -12.15 mm], [2.95 mm, -12.55 mm], [3.05 mm, -12.55 mm], [3.45 mm, -12.15 mm], [3.55 mm, -12.15 mm], [3.95 mm, -12.55 mm], [4.05 mm, -12.55 mm], [4.45 mm, -12.15 mm], [4.55 mm, -12.15 mm], [4.95 mm, -12.55 mm], [5.05 mm, -12.55 mm], [5.45 mm, -12.15 mm], [5.55 mm, -12.15 mm], [5.95 mm, -12.55 mm], [6.05 mm, -12.55 mm], [6.45 mm, -12.15 mm], [6.55 mm, -12.15 mm], [6.95 mm, -12.55 mm], [7.05 mm, -12.55 mm], [7.45 mm, -12.15 mm], [7.55 mm, -12.15 mm], [7.95 mm, -12.55 mm], [8.05 mm, -12.55 mm], [8.45 mm, -12.15 mm], [8.55 mm, -12.15 mm], [8.95 mm, -12.55 mm], [9.05 mm, -12.55 mm], [9.45 mm, -12.15 mm], [9.55 mm, -12.15 mm], [9.95 mm, -12.55 mm], [10.05 mm, -12.55 mm], [10.45 mm, -12.15 mm], [10.55 mm, -12.15 mm], [10.95 mm, -12.55 mm], [11.05 mm, -12.55 mm], [11.45 mm, -12.15 mm], [11.55 mm, -12.15 mm], [11.95 mm, -12.55 mm], [12.05 mm, -12.55 mm], [12.45 mm, -12.15 mm], [12.55 mm, -12.15 mm], [12.95 mm, -12.55 mm], [13.05 mm, -12.55 mm], [13.45 mm, -12.15 mm], [13.55 mm, -12.15 mm], [13.95 mm, -12.55 mm], [14.05 mm, -12.55 mm], [14.45 mm, -12.15 mm], [14.55 mm, -12.15 mm], [14.95 mm, -12.55 mm], [15.05 mm, -12.55 mm], [15.45 mm, -12.15 mm], [15.55 mm, -12.15 mm], [15.95 mm, -12.55 mm], [16.05 mm, -12.55 mm], [16.45 mm, -12.15 mm], [16.55 mm, -12.15 mm], [16.95 mm, -12.55 mm], [17.05 mm, -12.55 mm], [17.45 mm, -12.15 mm], [17.55 mm, -12.15 mm], [17.95 mm, -12.55 mm], [18.05 mm, -12.55 mm], [18.45 mm, -12.15 mm], [19 mm, -12.15 mm], [19 mm, -11 mm]])
+  }
+  tray_grooves = cut(tray_groove_plan, depth: 1.8 mm)
+  // トレイ位置の目盛り(前後の外面に浮き出し0.3。1mm刻み、5mmは長く、中央はさらに長い)
+  sketch back_scale_s on xz(-13.95 mm) {
+    s0 = rect(0.4 mm, 1.2 mm, center: [-6 mm, -14 mm])
+    s1 = rect(0.4 mm, 2.2 mm, center: [-5 mm, -13.5 mm])
+    s2 = rect(0.4 mm, 1.2 mm, center: [-4 mm, -14 mm])
+    s3 = rect(0.4 mm, 1.2 mm, center: [-3 mm, -14 mm])
+    s4 = rect(0.4 mm, 1.2 mm, center: [-2 mm, -14 mm])
+    s5 = rect(0.4 mm, 1.2 mm, center: [-1 mm, -14 mm])
+    s6 = rect(0.4 mm, 3 mm, center: [0, -13.1 mm])
+    s7 = rect(0.4 mm, 1.2 mm, center: [1 mm, -14 mm])
+    s8 = rect(0.4 mm, 1.2 mm, center: [2 mm, -14 mm])
+    s9 = rect(0.4 mm, 1.2 mm, center: [3 mm, -14 mm])
+    s10 = rect(0.4 mm, 1.2 mm, center: [4 mm, -14 mm])
+    s11 = rect(0.4 mm, 2.2 mm, center: [5 mm, -13.5 mm])
+    s12 = rect(0.4 mm, 1.2 mm, center: [6 mm, -14 mm])
+  }
+  back_scale = extrude(back_scale_s, 0.4 mm)
+  sketch front_scale_s on xz(13.55 mm) {
+    s0 = rect(0.4 mm, 1.2 mm, center: [-6 mm, -14 mm])
+    s1 = rect(0.4 mm, 2.2 mm, center: [-5 mm, -13.5 mm])
+    s2 = rect(0.4 mm, 1.2 mm, center: [-4 mm, -14 mm])
+    s3 = rect(0.4 mm, 1.2 mm, center: [-3 mm, -14 mm])
+    s4 = rect(0.4 mm, 1.2 mm, center: [-2 mm, -14 mm])
+    s5 = rect(0.4 mm, 1.2 mm, center: [-1 mm, -14 mm])
+    s6 = rect(0.4 mm, 3 mm, center: [0, -13.1 mm])
+    s7 = rect(0.4 mm, 1.2 mm, center: [1 mm, -14 mm])
+    s8 = rect(0.4 mm, 1.2 mm, center: [2 mm, -14 mm])
+    s9 = rect(0.4 mm, 1.2 mm, center: [3 mm, -14 mm])
+    s10 = rect(0.4 mm, 1.2 mm, center: [4 mm, -14 mm])
+    s11 = rect(0.4 mm, 2.2 mm, center: [5 mm, -13.5 mm])
+    s12 = rect(0.4 mm, 1.2 mm, center: [6 mm, -14 mm])
+  }
+  front_scale = extrude(front_scale_s, 0.4 mm)
+  // 基板の爪を側壁から独立させる切り込み(上の帯0.8は残す。隅は45度)
+  sketch claw_gap_back_s on xz(-11.64 mm) {
+    s0 = polygon([[18.9 mm, -1.8 mm], [19.5 mm, -1.2 mm], [22.5 mm, -1.2 mm], [23.1 mm, -1.8 mm], [23.1 mm, -9.9 mm], [22.1 mm, -10.9 mm], [19.9 mm, -10.9 mm], [18.9 mm, -9.9 mm]])
+    s1 = polygon([[-23.1 mm, -1.8 mm], [-22.5 mm, -1.2 mm], [-19.5 mm, -1.2 mm], [-18.9 mm, -1.8 mm], [-18.9 mm, -9.9 mm], [-19.9 mm, -10.9 mm], [-22.1 mm, -10.9 mm], [-23.1 mm, -9.9 mm]])
+  }
+  claw_gap_back = cut(claw_gap_back_s, depth: 2.36 mm)
+  sketch claw_gap_front_s on xz(14 mm) {
+    s0 = polygon([[18.9 mm, -1.8 mm], [19.5 mm, -1.2 mm], [22.5 mm, -1.2 mm], [23.1 mm, -1.8 mm], [23.1 mm, -9.9 mm], [22.1 mm, -10.9 mm], [19.9 mm, -10.9 mm], [18.9 mm, -9.9 mm]])
+    s1 = polygon([[-23.1 mm, -1.8 mm], [-22.5 mm, -1.2 mm], [-19.5 mm, -1.2 mm], [-18.9 mm, -1.8 mm], [-18.9 mm, -9.9 mm], [-19.9 mm, -10.9 mm], [-22.1 mm, -10.9 mm], [-23.1 mm, -9.9 mm]])
+  }
+  claw_gap_front = cut(claw_gap_front_s, depth: 2.36 mm)
+  // 基板の爪4本(厚さ0.8、根元は上の帯)
+  sketch claw_plan on xy(-10.6 mm) {
+    s0 = polygon([[19.7 mm, 11.65 mm], [22.3 mm, 11.65 mm], [22.3 mm, (11.65 mm + claw_t)], [19.7 mm, (11.65 mm + claw_t)]])
+    s1 = polygon([[19.7 mm, -11.65 mm], [22.3 mm, -11.65 mm], [22.3 mm, -(11.65 mm + claw_t)], [19.7 mm, -(11.65 mm + claw_t)]])
+    s2 = polygon([[-19.7 mm, 11.65 mm], [-22.3 mm, 11.65 mm], [-22.3 mm, (11.65 mm + claw_t)], [-19.7 mm, (11.65 mm + claw_t)]])
+    s3 = polygon([[-19.7 mm, -11.65 mm], [-22.3 mm, -11.65 mm], [-22.3 mm, -(11.65 mm + claw_t)], [-19.7 mm, -(11.65 mm + claw_t)]])
+  }
+  board_claws = extrude(claw_plan, 9.6 mm)
+  // 爪の引っ掛かり。上面で基板の下面を受け、下面は導入の斜面
+  sketch hook_back_left_s on yz(19.7 mm) {
+    s0 = polygon([[12 mm, -9 mm], [(11.5 mm - engage), -9 mm], [(11.5 mm - engage), -9.35 mm], [11.7 mm, -9.35 mm - (0.2 mm + engage)], [12 mm, -9.35 mm - (0.2 mm + engage)]])
+  }
+  hook_back_left = extrude(hook_back_left_s, 2.6 mm)
+  sketch hook_back_left_nib_s on yz(19.7 mm) {
+    s0 = polygon([[12.2 mm, -9.5 mm], [13 mm, -10.3 mm], [13 mm, -10.6 mm], [12.2 mm, -10.6 mm]])
+  }
+  hook_back_left_tab = extrude(hook_back_left_nib_s, 2.6 mm)
+  sketch hook_back_right_s on yz(-22.3 mm) {
+    s0 = polygon([[12 mm, -9 mm], [(11.5 mm - engage), -9 mm], [(11.5 mm - engage), -9.35 mm], [11.7 mm, -9.35 mm - (0.2 mm + engage)], [12 mm, -9.35 mm - (0.2 mm + engage)]])
+  }
+  hook_back_right = extrude(hook_back_right_s, 2.6 mm)
+  sketch hook_back_right_nib_s on yz(-22.3 mm) {
+    s0 = polygon([[12.2 mm, -9.5 mm], [13 mm, -10.3 mm], [13 mm, -10.6 mm], [12.2 mm, -10.6 mm]])
+  }
+  hook_back_right_tab = extrude(hook_back_right_nib_s, 2.6 mm)
+  sketch hook_front_left_s on yz(19.7 mm) {
+    s0 = polygon([[-12 mm, -9 mm], [-(11.5 mm - engage), -9 mm], [-(11.5 mm - engage), -9.35 mm], [-11.7 mm, -9.35 mm - (0.2 mm + engage)], [-12 mm, -9.35 mm - (0.2 mm + engage)]])
+  }
+  hook_front_left = extrude(hook_front_left_s, 2.6 mm)
+  sketch hook_front_left_nib_s on yz(19.7 mm) {
+    s0 = polygon([[-12.2 mm, -9.5 mm], [-13 mm, -10.3 mm], [-13 mm, -10.6 mm], [-12.2 mm, -10.6 mm]])
+  }
+  hook_front_left_tab = extrude(hook_front_left_nib_s, 2.6 mm)
+  sketch hook_front_right_s on yz(-22.3 mm) {
+    s0 = polygon([[-12 mm, -9 mm], [-(11.5 mm - engage), -9 mm], [-(11.5 mm - engage), -9.35 mm], [-11.7 mm, -9.35 mm - (0.2 mm + engage)], [-12 mm, -9.35 mm - (0.2 mm + engage)]])
+  }
+  hook_front_right = extrude(hook_front_right_s, 2.6 mm)
+  sketch hook_front_right_nib_s on yz(-22.3 mm) {
+    s0 = polygon([[-12.2 mm, -9.5 mm], [-13 mm, -10.3 mm], [-13 mm, -10.6 mm], [-12.2 mm, -10.6 mm]])
+  }
+  hook_front_right_tab = extrude(hook_front_right_nib_s, 2.6 mm)
+  // 腕の上弦の付け根の三角の補強(水平荷重の応力を下げる)
+  sketch root_gussets_s on xy(-1.3 mm) {
+    s0 = polygon([[22.8 mm, 12.5 mm], [27 mm, 12.5 mm], [28.9 mm, 16.6 mm]])
+    s1 = polygon([[22.8 mm, -12.5 mm], [27 mm, -12.5 mm], [28.9 mm, -16.6 mm]])
+    s2 = polygon([[-22.8 mm, 12.5 mm], [-27 mm, 12.5 mm], [-28.9 mm, 16.6 mm]])
+    s3 = polygon([[-22.8 mm, -12.5 mm], [-27 mm, -12.5 mm], [-28.9 mm, -16.6 mm]])
+    s4 = polygon([[26.4 mm, 12.5 mm], [29.6 mm, 12.5 mm], [29 mm, 16.8 mm]])
+    s5 = polygon([[26.4 mm, -12.5 mm], [29.6 mm, -12.5 mm], [29 mm, -16.8 mm]])
+    s6 = polygon([[-26.4 mm, 12.5 mm], [-29.6 mm, 12.5 mm], [-29 mm, 16.8 mm]])
+    s7 = polygon([[-26.4 mm, -12.5 mm], [-29.6 mm, -12.5 mm], [-29 mm, -16.8 mm]])
+    s8 = polygon([[14.6 mm, 12.5 mm], [18.4 mm, 12.5 mm], [19.3 mm, 15.4 mm]])
+    s9 = polygon([[14.6 mm, -12.5 mm], [18.4 mm, -12.5 mm], [19.3 mm, -15.4 mm]])
+    s10 = polygon([[-14.6 mm, 12.5 mm], [-18.4 mm, 12.5 mm], [-19.3 mm, 15.4 mm]])
+    s11 = polygon([[-14.6 mm, -12.5 mm], [-18.4 mm, -12.5 mm], [-19.3 mm, -15.4 mm]])
+  }
+  root_gussets = extrude(root_gussets_s, 1.3 mm)
+  // 爪の外側をまたぐ帯。切り込みで細くなった上の帯を補う
+  sketch claw_straps_s on xy(-2.5 mm) {
+    s0 = polygon([[18.1 mm, 12.65 mm], [23.9 mm, 12.65 mm], [23.9 mm, 14.2 mm], [18.1 mm, 14.2 mm]])
+    s1 = polygon([[18.1 mm, -12.65 mm], [23.9 mm, -12.65 mm], [23.9 mm, -14.2 mm], [18.1 mm, -14.2 mm]])
+    s2 = polygon([[-18.1 mm, 12.65 mm], [-23.9 mm, 12.65 mm], [-23.9 mm, 14.2 mm], [-18.1 mm, 14.2 mm]])
+    s3 = polygon([[-18.1 mm, -12.65 mm], [-23.9 mm, -12.65 mm], [-23.9 mm, -14.2 mm], [-18.1 mm, -14.2 mm]])
+  }
+  claw_straps = extrude(claw_straps_s, 2.5 mm)
+  // 基板の左右の寄りを±0.1に抑える当て
+  sketch guide_back_left_s on yz(24.2 mm) {
+    s0 = polygon([[11.75 mm, -6 mm], [11.6 mm, -6 mm], [11.6 mm, -10.2 mm], [11.75 mm, -10.35 mm]])
+  }
+  guide_back_left = extrude(guide_back_left_s, 0.8 mm)
+  sketch guide_back_right_s on yz(-25 mm) {
+    s0 = polygon([[11.75 mm, -6 mm], [11.6 mm, -6 mm], [11.6 mm, -10.2 mm], [11.75 mm, -10.35 mm]])
+  }
+  guide_back_right = extrude(guide_back_right_s, 0.8 mm)
+  sketch guide_front_left_s on yz(24.2 mm) {
+    s0 = polygon([[-11.75 mm, -6 mm], [-11.6 mm, -6 mm], [-11.6 mm, -10.2 mm], [-11.75 mm, -10.35 mm]])
+  }
+  guide_front_left = extrude(guide_front_left_s, 0.8 mm)
+  sketch guide_front_right_s on yz(-25 mm) {
+    s0 = polygon([[-11.75 mm, -6 mm], [-11.6 mm, -6 mm], [-11.6 mm, -10.2 mm], [-11.75 mm, -10.35 mm]])
+  }
+  guide_front_right = extrude(guide_front_right_s, 0.8 mm)
+  // USB-Cの開口。XIAOの端子(X=-11.3)を中心に市販プラグが通る大きさ
+  sketch usb_cut_plan on xy(-1.8 mm) {
+    s0 = rect(13.5 mm, 3.5 mm, center: [-11.3 mm, -12.75 mm])
+  }
+  usb_opening = cut(usb_cut_plan, depth: 7.8 mm)
+  // モーター線を側壁に沿わせて基板の穴へ導くフック(各モーター1個)
+  sketch wire_hook0_s on yz(13.3 mm) {
+    s0 = polygon([[-12.5 mm, 0], [-15.8 mm, 0], [-15.8 mm, -5 mm], [-14.8 mm, -5 mm], [-14.7 mm, -4.7 mm], [-15 mm, -4.4 mm], [-15 mm, -1.2 mm], [-12.5 mm, -1.2 mm]])
+  }
+  wire_hook0 = extrude(wire_hook0_s, 1.4 mm)
+  sketch wire_hook1_s on yz(-2.7 mm) {
+    s0 = polygon([[-12.5 mm, 0], [-15.8 mm, 0], [-15.8 mm, -5 mm], [-14.8 mm, -5 mm], [-14.7 mm, -4.7 mm], [-15 mm, -4.4 mm], [-15 mm, -1.2 mm], [-12.5 mm, -1.2 mm]])
+  }
+  wire_hook1 = extrude(wire_hook1_s, 1.4 mm)
+  sketch wire_hook2_s on yz(13.3 mm) {
+    s0 = polygon([[12.5 mm, 0], [15.8 mm, 0], [15.8 mm, -5 mm], [14.8 mm, -5 mm], [14.7 mm, -4.7 mm], [15 mm, -4.4 mm], [15 mm, -1.2 mm], [12.5 mm, -1.2 mm]])
+  }
+  wire_hook2 = extrude(wire_hook2_s, 1.4 mm)
+  sketch wire_hook3_s on yz(-10.7 mm) {
+    s0 = polygon([[12.5 mm, 0], [15.8 mm, 0], [15.8 mm, -5 mm], [14.8 mm, -5 mm], [14.7 mm, -4.7 mm], [15 mm, -4.4 mm], [15 mm, -1.2 mm], [12.5 mm, -1.2 mm]])
+  }
+  wire_hook3 = extrude(wire_hook3_s, 1.4 mm)
+  // 前(-Y)を示す切り欠き(両端の梁の外縁、y=-3)
+  sketch front_mark_plan on xy(0 mm) {
+    s0 = polygon([[29.7 mm, -4 mm], [29 mm, -3 mm], [29.7 mm, -2 mm]])
+    s1 = polygon([[-29.7 mm, -4 mm], [-29 mm, -3 mm], [-29.7 mm, -2 mm]])
+  }
+  front_mark = cut(front_mark_plan, depth: 0.5 mm)
+
+  // 試し刷り用: (+X,+Y)のモーター筒のまわりだけ残す(腕の根元、足、ガードのはめ合い)
+  sketch keep_s on xy(0.5 mm) {
+    s0 = rect(130 mm, 130 mm, center: [0, 0])
+    s1 = circle(d: 26 mm, center: [42 mm, 42 mm])
+    outline = s0 - s1
+  }
+  keep_only = cut(keep_s, depth: 30 mm)
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame tray_slide = place(origin: [0, 0, -18 mm], z: [1, 0, 0], x: [0, 0, 1])
+}
