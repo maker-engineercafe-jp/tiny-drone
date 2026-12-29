@@ -1,0 +1,13 @@
+partdown 3
+part "Plug and wires" {
+  material "PLA"
+  color "#f2f2f2"
+  mass 1.5 g
+  bought
+  // PH2.0プラグと電源線(重さ1.5 gをここに置くと仮定)
+  sketch plug_s on xy(-2 mm) {
+    s0 = rect(4.5 mm, 5.9 mm, center: [25.1 mm, 3.8 mm])
+  }
+  plug = extrude(plug_s, 2 mm)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

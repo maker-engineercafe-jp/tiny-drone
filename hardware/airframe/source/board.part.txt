@@ -1,0 +1,28 @@
+partdown 3
+part "Flight board" {
+  material "PLA"
+  color "#2e7d32"
+  mass 3.2 g
+  bought
+  // 基板 51.5×23×0.8
+  sketch pcb_s on xy(-8.8 mm) {
+    s0 = rect(51.5 mm, 23 mm, center: [0, 0])
+    s1 = circle(d: 2.2 mm, center: [23.75 mm, 9.5 mm])
+    s2 = circle(d: 2.2 mm, center: [23.75 mm, -9.5 mm])
+    s3 = circle(d: 2.2 mm, center: [-23.75 mm, 9.5 mm])
+    s4 = circle(d: 2.2 mm, center: [-23.75 mm, -9.5 mm])
+    outline = s0 - (s1 + s2 + s3 + s4)
+  }
+  pcb = extrude(pcb_s, 0.8 mm)
+  // CBULK φ6.3×5.9
+  sketch cbulk_s on xy(-8 mm) {
+    s0 = circle(d: 6.3 mm, center: [11.65 mm, 0])
+  }
+  cbulk = extrude(cbulk_s, 5.9 mm)
+  // PH2.0ソケット(左端から1.6はみ出す)
+  sketch ph_socket_s on xy(-8 mm) {
+    s0 = rect(4.5 mm, 5.9 mm, center: [25.1 mm, 3.8 mm])
+  }
+  ph_socket = extrude(ph_socket_s, 6 mm)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

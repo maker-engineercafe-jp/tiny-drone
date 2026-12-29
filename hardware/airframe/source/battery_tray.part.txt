@@ -1,0 +1,216 @@
+partdown 3
+part "Battery tray" {
+  material "PETG"
+  color "#1f9e96"
+  made by print(walls: 2, infill: 100)
+  param preload = 0.3 mm in 0.2..0.4 mm "板ばねの予圧(突起の張り出し)"
+  param lip_reach = 0.8 mm in 0.6..0.9 mm "返しが側壁から内へ出る量(45度)"
+  // 底板。三角の窓で肉抜き
+  sketch floor_s on xy(-18 mm) {
+    s0 = rect(62.9 mm, 18 mm, center: [0.05 mm, 0])
+  }
+  floor = extrude(floor_s, 0.8 mm)
+  sketch floor_windows_s on xy(-17.2 mm) {
+    s0 = offset(polygon([[-27 mm, -8.3 mm], [-15.8 mm, -8.3 mm], [-21.4 mm, 8.3 mm]]), -0.45 mm)
+    s1 = offset(polygon([[-21.4 mm, 8.3 mm], [-10.2 mm, 8.3 mm], [-15.8 mm, -8.3 mm]]), -0.45 mm)
+    s2 = offset(polygon([[-15.8 mm, -8.3 mm], [-4.6 mm, -8.3 mm], [-10.2 mm, 8.3 mm]]), -0.45 mm)
+    s3 = offset(polygon([[-10.2 mm, 8.3 mm], [1 mm, 8.3 mm], [-4.6 mm, -8.3 mm]]), -0.45 mm)
+    s4 = offset(polygon([[-4.6 mm, -8.3 mm], [6.6 mm, -8.3 mm], [1 mm, 8.3 mm]]), -0.45 mm)
+    s5 = offset(polygon([[1 mm, 8.3 mm], [12.2 mm, 8.3 mm], [6.6 mm, -8.3 mm]]), -0.45 mm)
+    s6 = offset(polygon([[6.6 mm, -8.3 mm], [17.8 mm, -8.3 mm], [12.2 mm, 8.3 mm]]), -0.45 mm)
+  }
+  floor_windows = cut(floor_windows_s, depth: 0.8 mm)
+  // 爪の両脇の底も肉抜き(2x2窓)
+  sketch floor_end_windows_s on xy(-17.2 mm) {
+    s0 = rect(4.6 mm, 3.2 mm, center: [21.7 mm, 6.3 mm])
+    s1 = rect(4.6 mm, 3.2 mm, center: [21.7 mm, -6.3 mm])
+    s2 = rect(4.6 mm, 3.2 mm, center: [27.3 mm, 6.3 mm])
+    s3 = rect(4.6 mm, 3.2 mm, center: [27.3 mm, -6.3 mm])
+  }
+  floor_end_windows = cut(floor_end_windows_s, depth: 0.8 mm)
+  // 親指で押し下げる爪を底板から切り分ける
+  sketch latch_slits_s on xy(-17.2 mm) {
+    s0 = rect(13.6 mm, 0.8 mm, center: [24.8 mm, 3.4 mm])
+    s1 = rect(13.6 mm, 0.8 mm, center: [24.8 mm, -3.4 mm])
+  }
+  latch_slits = cut(latch_slits_s, depth: 0.8 mm)
+  sketch latch_tongue_s on xy(-18 mm) {
+    s0 = rect(4 mm, 6 mm, center: [32 mm, 0])
+  }
+  latch_tongue = extrude(latch_tongue_s, 0.8 mm)
+  // 爪の先。右側の面が電池の左端を止め、外側は差し込みの斜面
+  sketch latch_nose_s on xz(-3 mm) {
+    s0 = polygon([[30.2 mm, -17.3 mm], [30.2 mm, -16.2 mm], [30.6 mm, -16.2 mm], [31.6 mm, -17.2 mm], [31.6 mm, -17.3 mm]])
+  }
+  latch_nose = extrude(latch_nose_s, 6 mm)
+  // 右端の電池の止め
+  sketch end_stop_s on xy(-18 mm) {
+    s0 = rect(1.2 mm, 18 mm, center: [-30.8 mm, 0])
+  }
+  end_stop = extrude(end_stop_s, 4.8 mm)
+  sketch end_stop_window_s on yz(-30.2 mm) {
+    s0 = rect(15.6 mm, 2.4 mm, center: [0, -15.2 mm])
+  }
+  end_stop_window = cut(end_stop_window_s, depth: 1.3 mm)
+  // 電池を左右から支える側壁(内幅16.4、外幅18.4)
+  sketch back_wall_s on xz(-9 mm) {
+    s0 = rect(60.4 mm, 6.6 mm, center: [-1.2 mm, -14.7 mm])
+    s1 = offset(polygon([[-27.5 mm, -17.35 mm], [-16.7 mm, -17.35 mm], [-22.1 mm, -11.95 mm]]), -0.45 mm)
+    s2 = offset(polygon([[-22.1 mm, -11.95 mm], [-11.3 mm, -11.95 mm], [-16.7 mm, -17.35 mm]]), -0.45 mm)
+    s3 = offset(polygon([[-16.7 mm, -17.35 mm], [-5.9 mm, -17.35 mm], [-11.3 mm, -11.95 mm]]), -0.45 mm)
+    s4 = offset(polygon([[-11.3 mm, -11.95 mm], [-0.5 mm, -11.95 mm], [-5.9 mm, -17.35 mm]]), -0.45 mm)
+    s5 = offset(polygon([[-5.9 mm, -17.35 mm], [4.9 mm, -17.35 mm], [-0.5 mm, -11.95 mm]]), -0.45 mm)
+    s6 = offset(polygon([[-0.5 mm, -11.95 mm], [10.3 mm, -11.95 mm], [4.9 mm, -17.35 mm]]), -0.45 mm)
+    s7 = offset(polygon([[4.9 mm, -17.35 mm], [15.7 mm, -17.35 mm], [10.3 mm, -11.95 mm]]), -0.45 mm)
+    s8 = offset(polygon([[10.3 mm, -11.95 mm], [21.1 mm, -11.95 mm], [15.7 mm, -17.35 mm]]), -0.45 mm)
+    outline = s0 - (s1 + s2 + s3 + s4 + s5 + s6 + s7 + s8)
+  }
+  back_wall = extrude(back_wall_s, 0.8 mm)
+  sketch front_wall_s on xz(8.2 mm) {
+    s0 = rect(60.4 mm, 6.6 mm, center: [-1.2 mm, -14.7 mm])
+    s1 = offset(polygon([[-27.5 mm, -17.35 mm], [-16.7 mm, -17.35 mm], [-22.1 mm, -11.95 mm]]), -0.45 mm)
+    s2 = offset(polygon([[-22.1 mm, -11.95 mm], [-11.3 mm, -11.95 mm], [-16.7 mm, -17.35 mm]]), -0.45 mm)
+    s3 = offset(polygon([[-16.7 mm, -17.35 mm], [-5.9 mm, -17.35 mm], [-11.3 mm, -11.95 mm]]), -0.45 mm)
+    s4 = offset(polygon([[-11.3 mm, -11.95 mm], [-0.5 mm, -11.95 mm], [-5.9 mm, -17.35 mm]]), -0.45 mm)
+    s5 = offset(polygon([[-5.9 mm, -17.35 mm], [4.9 mm, -17.35 mm], [-0.5 mm, -11.95 mm]]), -0.45 mm)
+    s6 = offset(polygon([[-0.5 mm, -11.95 mm], [10.3 mm, -11.95 mm], [4.9 mm, -17.35 mm]]), -0.45 mm)
+    s7 = offset(polygon([[4.9 mm, -17.35 mm], [15.7 mm, -17.35 mm], [10.3 mm, -11.95 mm]]), -0.45 mm)
+    s8 = offset(polygon([[10.3 mm, -11.95 mm], [21.1 mm, -11.95 mm], [15.7 mm, -17.35 mm]]), -0.45 mm)
+    outline = s0 - (s1 + s2 + s3 + s4 + s5 + s6 + s7 + s8)
+  }
+  front_wall = extrude(front_wall_s, 0.8 mm)
+  // 電池の上に掛かる45度の返し(左右3対)
+  sketch lip_back0_s on yz(-17.5 mm) {
+    s0 = polygon([[9 mm, -11.8 mm], [8.2 mm, -11.8 mm], [8.2 mm, -11.3 mm], [(8.2 mm - lip_reach), -11.3 mm + lip_reach], [(8.2 mm - lip_reach), -10.4 mm], [9 mm, -10.4 mm]])
+  }
+  lip_back0 = extrude(lip_back0_s, 5 mm)
+  sketch lip_front0_s on yz(-17.5 mm) {
+    s0 = polygon([[-9 mm, -11.8 mm], [-8.2 mm, -11.8 mm], [-8.2 mm, -11.3 mm], [-(8.2 mm - lip_reach), -11.3 mm + lip_reach], [-(8.2 mm - lip_reach), -10.4 mm], [-9 mm, -10.4 mm]])
+  }
+  lip_front0 = extrude(lip_front0_s, 5 mm)
+  sketch lip_back1_s on yz(-2.5 mm) {
+    s0 = polygon([[9 mm, -11.8 mm], [8.2 mm, -11.8 mm], [8.2 mm, -11.3 mm], [(8.2 mm - lip_reach), -11.3 mm + lip_reach], [(8.2 mm - lip_reach), -10.4 mm], [9 mm, -10.4 mm]])
+  }
+  lip_back1 = extrude(lip_back1_s, 5 mm)
+  sketch lip_front1_s on yz(-2.5 mm) {
+    s0 = polygon([[-9 mm, -11.8 mm], [-8.2 mm, -11.8 mm], [-8.2 mm, -11.3 mm], [-(8.2 mm - lip_reach), -11.3 mm + lip_reach], [-(8.2 mm - lip_reach), -10.4 mm], [-9 mm, -10.4 mm]])
+  }
+  lip_front1 = extrude(lip_front1_s, 5 mm)
+  sketch lip_back2_s on yz(12.5 mm) {
+    s0 = polygon([[9 mm, -11.8 mm], [8.2 mm, -11.8 mm], [8.2 mm, -11.3 mm], [(8.2 mm - lip_reach), -11.3 mm + lip_reach], [(8.2 mm - lip_reach), -10.4 mm], [9 mm, -10.4 mm]])
+  }
+  lip_back2 = extrude(lip_back2_s, 5 mm)
+  sketch lip_front2_s on yz(12.5 mm) {
+    s0 = polygon([[-9 mm, -11.8 mm], [-8.2 mm, -11.8 mm], [-8.2 mm, -11.3 mm], [-(8.2 mm - lip_reach), -11.3 mm + lip_reach], [-(8.2 mm - lip_reach), -10.4 mm], [-9 mm, -10.4 mm]])
+  }
+  lip_front2 = extrude(lip_front2_s, 5 mm)
+  // 板ばねの両端の根元
+  sketch back_spring_ends_s on xy(-18 mm) {
+    s0 = rect(2 mm, 2.55 mm, center: [-16 mm, 10.275 mm])
+    s1 = rect(2 mm, 2.55 mm, center: [16 mm, 10.275 mm])
+  }
+  back_spring_ends = extrude(back_spring_ends_s, 4 mm)
+  // 両端固定の長い板ばね(厚さ0.8、長さ30、高さ5.8)。ベッドから立ち上がるのでサポート不要
+  sketch back_spring_s on xy(-18 mm) {
+    s0 = rect(30.4 mm, 0.8 mm, center: [0, 11.15 mm])
+  }
+  back_spring = extrude(back_spring_s, 5.8 mm)
+  sketch back_spring_trim_s on xy(-12.2 mm) {
+    s0 = rect(9.3 mm, 0.9 mm, center: [10.65 mm, 11.15 mm])
+    s1 = rect(9.3 mm, 0.9 mm, center: [-10.65 mm, 11.15 mm])
+  }
+  back_spring_trim = cut(back_spring_trim_s, depth: 1.6 mm)
+  // 溝のV歯にかみ合う突起(予圧ぶんだけ外へ張り出す)
+  sketch back_rail0_s on xy(-13.6 mm) {
+    s0 = polygon([[-5.5 mm, 11.2 mm], [-5.45 mm, (12.15 mm + preload)], [-5.05 mm, (12.55 mm + preload)], [-4.95 mm, (12.55 mm + preload)], [-4.55 mm, (12.15 mm + preload)], [-4.45 mm, (12.15 mm + preload)], [-4.05 mm, (12.55 mm + preload)], [-3.95 mm, (12.55 mm + preload)], [-3.55 mm, (12.15 mm + preload)], [-3.45 mm, (12.15 mm + preload)], [-3.05 mm, (12.55 mm + preload)], [-2.95 mm, (12.55 mm + preload)], [-2.55 mm, (12.15 mm + preload)], [-2.5 mm, 11.2 mm]])
+  }
+  back_rail0 = extrude(back_rail0_s, 1.4 mm)
+  sketch back_rail1_s on xy(-13.6 mm) {
+    s0 = polygon([[2.5 mm, 11.2 mm], [2.55 mm, (12.15 mm + preload)], [2.95 mm, (12.55 mm + preload)], [3.05 mm, (12.55 mm + preload)], [3.45 mm, (12.15 mm + preload)], [3.55 mm, (12.15 mm + preload)], [3.95 mm, (12.55 mm + preload)], [4.05 mm, (12.55 mm + preload)], [4.45 mm, (12.15 mm + preload)], [4.55 mm, (12.15 mm + preload)], [4.95 mm, (12.55 mm + preload)], [5.05 mm, (12.55 mm + preload)], [5.45 mm, (12.15 mm + preload)], [5.5 mm, 11.2 mm]])
+  }
+  back_rail1 = extrude(back_rail1_s, 1.4 mm)
+  // 突起の下の45度の支え
+  sketch back_rail_brace0_s on yz(-5.5 mm) {
+    s0 = polygon([[11.2 mm, -14.2 mm], [11.45 mm, -14.2 mm], [12.05 mm, -13.6 mm], [12.05 mm, -13.5 mm], [11.2 mm, -13.5 mm]])
+  }
+  back_rail_brace0 = extrude(back_rail_brace0_s, 3 mm)
+  sketch back_rail_brace1_s on yz(2.5 mm) {
+    s0 = polygon([[11.2 mm, -14.2 mm], [11.45 mm, -14.2 mm], [12.05 mm, -13.6 mm], [12.05 mm, -13.5 mm], [11.2 mm, -13.5 mm]])
+  }
+  back_rail_brace1 = extrude(back_rail_brace1_s, 3 mm)
+  // 突起の上の角を45度に落とし、下から押し込めるようにする
+  sketch back_rail_chamfer_s on yz(7 mm) {
+    s0 = polygon([[12 mm, -12.1 mm], [13.2 mm, -13.3 mm], [13.4 mm, -13.3 mm], [13.4 mm, -12 mm], [12 mm, -12 mm]])
+  }
+  back_rail_chamfer = cut(back_rail_chamfer_s, depth: 14 mm)
+  // 内側へつまむつまみ。細い首で板ばねの中央につなぐ
+  sketch back_pinch_neck_s on xy(-18 mm) {
+    s0 = rect(3 mm, 0.7 mm, center: [0, 11.75 mm])
+  }
+  back_pinch_neck = extrude(back_pinch_neck_s, 3.2 mm)
+  sketch back_pinch_pad_s on xy(-18 mm) {
+    s0 = rect(5 mm, 2.3 mm, center: [0, 13.05 mm])
+  }
+  back_pinch_pad = extrude(back_pinch_pad_s, 3.2 mm)
+  // 目盛りを指す針
+  sketch back_pointer_s on xz(-14.2 mm) {
+    s0 = polygon([[-0.3 mm, -15 mm], [0.3 mm, -15 mm], [0.3 mm, -14.9 mm], [0, -14.6 mm], [-0.3 mm, -14.9 mm]])
+  }
+  back_pointer = extrude(back_pointer_s, 0.45 mm)
+  // 板ばねの両端の根元
+  sketch front_spring_ends_s on xy(-18 mm) {
+    s0 = rect(2 mm, 2.55 mm, center: [-16 mm, -10.275 mm])
+    s1 = rect(2 mm, 2.55 mm, center: [16 mm, -10.275 mm])
+  }
+  front_spring_ends = extrude(front_spring_ends_s, 4 mm)
+  // 両端固定の長い板ばね(厚さ0.8、長さ30、高さ5.8)。ベッドから立ち上がるのでサポート不要
+  sketch front_spring_s on xy(-18 mm) {
+    s0 = rect(30.4 mm, 0.8 mm, center: [0, -11.15 mm])
+  }
+  front_spring = extrude(front_spring_s, 5.8 mm)
+  sketch front_spring_trim_s on xy(-12.2 mm) {
+    s0 = rect(9.3 mm, 0.9 mm, center: [10.65 mm, -11.15 mm])
+    s1 = rect(9.3 mm, 0.9 mm, center: [-10.65 mm, -11.15 mm])
+  }
+  front_spring_trim = cut(front_spring_trim_s, depth: 1.6 mm)
+  // 溝のV歯にかみ合う突起(予圧ぶんだけ外へ張り出す)
+  sketch front_rail0_s on xy(-13.6 mm) {
+    s0 = polygon([[-5.5 mm, -11.2 mm], [-5.45 mm, -(12.15 mm + preload)], [-5.05 mm, -(12.55 mm + preload)], [-4.95 mm, -(12.55 mm + preload)], [-4.55 mm, -(12.15 mm + preload)], [-4.45 mm, -(12.15 mm + preload)], [-4.05 mm, -(12.55 mm + preload)], [-3.95 mm, -(12.55 mm + preload)], [-3.55 mm, -(12.15 mm + preload)], [-3.45 mm, -(12.15 mm + preload)], [-3.05 mm, -(12.55 mm + preload)], [-2.95 mm, -(12.55 mm + preload)], [-2.55 mm, -(12.15 mm + preload)], [-2.5 mm, -11.2 mm]])
+  }
+  front_rail0 = extrude(front_rail0_s, 1.4 mm)
+  sketch front_rail1_s on xy(-13.6 mm) {
+    s0 = polygon([[2.5 mm, -11.2 mm], [2.55 mm, -(12.15 mm + preload)], [2.95 mm, -(12.55 mm + preload)], [3.05 mm, -(12.55 mm + preload)], [3.45 mm, -(12.15 mm + preload)], [3.55 mm, -(12.15 mm + preload)], [3.95 mm, -(12.55 mm + preload)], [4.05 mm, -(12.55 mm + preload)], [4.45 mm, -(12.15 mm + preload)], [4.55 mm, -(12.15 mm + preload)], [4.95 mm, -(12.55 mm + preload)], [5.05 mm, -(12.55 mm + preload)], [5.45 mm, -(12.15 mm + preload)], [5.5 mm, -11.2 mm]])
+  }
+  front_rail1 = extrude(front_rail1_s, 1.4 mm)
+  // 突起の下の45度の支え
+  sketch front_rail_brace0_s on yz(-5.5 mm) {
+    s0 = polygon([[-11.2 mm, -14.2 mm], [-11.45 mm, -14.2 mm], [-12.05 mm, -13.6 mm], [-12.05 mm, -13.5 mm], [-11.2 mm, -13.5 mm]])
+  }
+  front_rail_brace0 = extrude(front_rail_brace0_s, 3 mm)
+  sketch front_rail_brace1_s on yz(2.5 mm) {
+    s0 = polygon([[-11.2 mm, -14.2 mm], [-11.45 mm, -14.2 mm], [-12.05 mm, -13.6 mm], [-12.05 mm, -13.5 mm], [-11.2 mm, -13.5 mm]])
+  }
+  front_rail_brace1 = extrude(front_rail_brace1_s, 3 mm)
+  // 突起の上の角を45度に落とし、下から押し込めるようにする
+  sketch front_rail_chamfer_s on yz(7 mm) {
+    s0 = polygon([[-12 mm, -12.1 mm], [-13.2 mm, -13.3 mm], [-13.4 mm, -13.3 mm], [-13.4 mm, -12 mm], [-12 mm, -12 mm]])
+  }
+  front_rail_chamfer = cut(front_rail_chamfer_s, depth: 14 mm)
+  // 内側へつまむつまみ。細い首で板ばねの中央につなぐ
+  sketch front_pinch_neck_s on xy(-18 mm) {
+    s0 = rect(3 mm, 0.7 mm, center: [0, -11.75 mm])
+  }
+  front_pinch_neck = extrude(front_pinch_neck_s, 3.2 mm)
+  sketch front_pinch_pad_s on xy(-18 mm) {
+    s0 = rect(5 mm, 2.3 mm, center: [0, -13.05 mm])
+  }
+  front_pinch_pad = extrude(front_pinch_pad_s, 3.2 mm)
+  // 目盛りを指す針
+  sketch front_pointer_s on xz(13.75 mm) {
+    s0 = polygon([[-0.3 mm, -15 mm], [0.3 mm, -15 mm], [0.3 mm, -14.9 mm], [0, -14.6 mm], [-0.3 mm, -14.9 mm]])
+  }
+  front_pointer = extrude(front_pointer_s, 0.45 mm)
+  frame print_bed = place(origin: [0, 0, -18 mm], z: [0, 0, -1])
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame tray_slide = place(origin: [0, 0, -18 mm], z: [1, 0, 0], x: [0, 0, 1])
+}

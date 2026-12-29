@@ -1,0 +1,13 @@
+partdown 3
+part "Battery" {
+  material "PLA"
+  color "#3b6fd4"
+  mass 13 g
+  bought
+  // 暫定の電池 60×16×6
+  sketch cell_s on xy(-17.2 mm) {
+    s0 = rect(60 mm, 16 mm, center: [0, 0])
+  }
+  cell = extrude(cell_s, 6 mm)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
